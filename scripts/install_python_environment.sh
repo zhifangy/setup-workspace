@@ -27,11 +27,11 @@ Add following lines to .zshrc:
 # Python environment
 export PY_LIBS=\"${INSTALL_ROOT_PREFIX}/pyenv\"
 # emulate pixi activate
-export PIXI_PROJECT_ROOT=\"\${PY_LIBS}\"
-export PIXI_PROJECT_MANIFEST=\"\${PY_LIBS}/pyproject.toml\"
-export CONDA_PREFIX="\${PY_LIBS}/.pixi/envs/default"
-export CONDA_DEFAULT_ENV="pyenv"
-export CONDA_PROMPT_MODIFIER="pyenv"
+export PIXI_WORKSPACE_ROOT=\"\${PY_LIBS}\"
+export PIXI_WORKSPACE_MANIFEST=\"\${PY_LIBS}/pyproject.toml\"
+export CONDA_PREFIX=\"\${PY_LIBS}/.pixi/envs/default\"
+export CONDA_DEFAULT_ENV=\"pyenv\"
+export CONDA_PROMPT_MODIFIER=\"pyenv\"
 # add to PATH
 export PATH=\"\${CONDA_PREFIX}/bin:\${PATH}\"
 
