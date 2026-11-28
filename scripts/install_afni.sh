@@ -135,6 +135,8 @@ rm -rf ${INSTALL_PREFIX}/deps/openssl_build
 mkdir -p ${INSTALL_PREFIX}/deps/lib
 ln -s ${INSTALL_PREFIX}/deps/OpenSSL_1_0_2u/lib/libcrypto.so.1.0.0 ${INSTALL_PREFIX}/deps/lib/libcrypto.so.10
 ln -s ${INSTALL_PREFIX}/deps/OpenSSL_1_0_2u/lib/libssl.so.1.0.0 ${INSTALL_PREFIX}/deps/lib/libssl.so.10
+# symlink libGLw from the systools sysroot
+ln -s ${SYSTOOLS_DIR}/x86_64-conda-linux-gnu/sysroot/usr/lib64/libGLw.so.1 ${INSTALL_PREFIX}/deps/lib/libGLw.so.1
 export LD_LIBRARY_PATH="${LD_LIBRARY_PATH}:${INSTALL_PREFIX}/deps/lib"
 # symlink Xvfb binary
 mkdir -p ${INSTALL_PREFIX}/deps/bin
