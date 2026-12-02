@@ -2,7 +2,7 @@
 name = "pyenv"
 version = "0.1.0"
 
-# Package version constraints updated on 2026-11-02
+# Package version constraints updated on 2026-11-30
 [tool.pixi.dependencies]
 python = "3.14.*"
 [tool.pixi.pypi-dependencies]
@@ -83,7 +83,7 @@ torchvision = ">=0.29"
 torchaudio = ">=2.11"
 pytorch-lightning = ">=2.6"
 torchlens = ">=2.34"
-tensorflow = ">=2.22.0rc0"
+tensorflow = ">=2.22"
 tensorboard = ">=2.21"
 umap-learn = ">=0.5.7"
 xgboost = ">=3.0"
