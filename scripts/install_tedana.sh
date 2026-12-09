@@ -11,10 +11,10 @@ INSTALL_PREFIX="$(eval "echo ${INSTALL_ROOT_PREFIX}/tedana")"
 if [ -d ${INSTALL_PREFIX} ]; then echo "Cleanup old Tedana installation..." && rm -rf ${INSTALL_PREFIX}; fi
 
 # Install
-echo "Installing tedata ..."
+echo "Installing tedana ..."
 pixi init ${INSTALL_PREFIX} && \
-pixi add --manifest-path ${INSTALL_PREFIX}/pixi.toml "python=3.12.*" && \
-pixi add --manifest-path ${INSTALL_PREFIX}/pixi.toml --pypi "tedana>=25.0" && \
+pixi add --manifest-path ${INSTALL_PREFIX}/pixi.toml "python=3.14.*" && \
+pixi add --manifest-path ${INSTALL_PREFIX}/pixi.toml --pypi "tedana>=26.1" && \
 pixi install --manifest-path ${INSTALL_PREFIX}/pixi.toml
 
 # Symlink binary files
