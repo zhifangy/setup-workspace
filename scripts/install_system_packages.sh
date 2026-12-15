@@ -99,46 +99,34 @@ SYSTOOLS_DIR="$(eval "echo ${INSTALL_ROOT_PREFIX}/pixi/envs/systools")"
 # Install Pixi
 if [ -x "${PIXI_HOME}/bin/pixi" ]; then
     echo "Pixi is already installed. Try self-update ..."
-    pixi self-update --no-release-note
-    # check if ${PIXI_HOME}/bin is in the PATH
-    if ! echo "$PATH" | grep -q "${PIXI_HOME}/bin"; then
-        echo "However, ${PIXI_HOME}/bin is not in the \$PATH."
-        echo "Temporarily adding it to \$PATH. Please modify the shell profile file to make it persistent."
-        PATH="${PIXI_HOME}/bin:${PATH}"
-    fi
+    "${PIXI_HOME}/bin/pixi" self-update --no-release-note
 else
     echo "Installing Pixi ..."
-    curl -fsSL https://pixi.sh/install.sh | bash
-    PATH="${MAMBA_ROOT_PREFIX}/bin:${PATH}"
+    (set -o pipefail; curl -fsSL https://pixi.sh/install.sh | bash)
 fi
+PATH="${PIXI_HOME}/bin:${PATH}"
 
 # Cleanup old installation
-if [ -d ${SYSTOOLS_DIR} ]; then
+if [ -d "${SYSTOOLS_DIR}" ]; then
     echo "Cleanup old environment ${SYSTOOLS_DIR}..."
-    rm -rf ${SYSTOOLS_DIR}
+    rm -rf "${SYSTOOLS_DIR}"
 fi
 
-# Read package list
-# temporarily install yq for parsing yaml format
-pixi global install go-yq
-mapfile -t pkgs < <(yq -r '.dependencies[]' ${SCRIPT_ROOT_PREFIX}/misc/systools_rhel8.yml)
-# Read channel list
-mapfile -t tmp < <(yq -r '.channels[]' ${SCRIPT_ROOT_PREFIX}/misc/systools_rhel8.yml)
+# Parse the manifest
+manifest="${SCRIPT_ROOT_PREFIX}/misc/systools_rhel8.yml"
+dependencies=$(pixi exec --spec go-yq -- yq -er '.dependencies[]' "$manifest")
+channel_names=$(pixi exec --spec go-yq -- yq -er '.channels[]' "$manifest")
+mapfile -t pkgs <<< "$dependencies"
 channels=()
-for channel in "${tmp[@]}"; do
-    # Add the '-c' flag as one element...
-    channels+=("-c")
-    channels+=("$channel")
-done
-# remove yq to avoid conflict with systools environment
-pixi global uninstall go-yq
+while IFS= read -r channel; do
+    channels+=("-c" "$channel")
+done <<< "$channel_names"
 
 # Create systools environment
-echo "System tools enviromenmet location: ${SYSTOOLS_DIR}"
-pixi global install -e systools ${pkgs[@]} ${channels[@]}
-# copy activate and deactivate script
-cp ${SCRIPT_ROOT_PREFIX}/scripts/activate_systools.sh ${SYSTOOLS_DIR}/.
-cp ${SCRIPT_ROOT_PREFIX}/scripts/deactivate_systools.sh ${SYSTOOLS_DIR}/.
+echo "System tools environment location: ${SYSTOOLS_DIR}"
+pixi global install -e systools "${channels[@]}" "${pkgs[@]}"
+cp "${SCRIPT_ROOT_PREFIX}/scripts/activate_systools.sh" \
+    "${SCRIPT_ROOT_PREFIX}/scripts/deactivate_systools.sh" "${SYSTOOLS_DIR}/"
 
 # Add following lines into .zshrc
 echo "
@@ -162,35 +150,9 @@ export SYSTOOLS_ENV=\"systools\"
 export SYSTOOLS_DIR=\"${INSTALL_ROOT_PREFIX}/pixi/envs/\${SYSTOOLS_ENV}\"
 
 # Compiler configuration
-source \${SYSTOOLS_DIR}/activate_systools.sh
+source \"\${SYSTOOLS_DIR}/activate_systools.sh\"
 export LD_LIBRARY_PATH=\"\${SYSTOOLS_DIR}/lib:\${SYSTOOLS_DIR}/x86_64-conda-linux-gnu/sysroot/usr/lib64:\${LD_LIBRARY_PATH}\"
 export PKG_CONFIG_PATH=\"\${SYSTOOLS_DIR}/lib/pkgconfig:\${PKG_CONFIG_PATH}\"
-
-# UV
-export UV_ROOT_DIR=\"${INSTALL_ROOT_PREFIX}/uv\"
-export \\
-    UV_PYTHON_INSTALL_DIR=\"\${UV_ROOT_DIR}/python\" \\
-    UV_TOOL_DIR=\"\${UV_ROOT_DIR}/tool\" \\
-    UV_CACHE_DIR=\"\${UV_ROOT_DIR}/cache\"
-
-# Micromamba
-# >>> mamba initialize >>>
-# !! Contents within this block are managed by 'mamba init' !!
-export MAMBA_EXE=\"${INSTALL_ROOT_PREFIX}/micromamba/bin/micromamba\";
-export MAMBA_ROOT_PREFIX=\"${INSTALL_ROOT_PREFIX}/micromamba\";
-__mamba_setup=\"\$(\"\$MAMBA_EXE\" shell hook --shell zsh --root-prefix \"\$MAMBA_ROOT_PREFIX\" 2> /dev/null)\"
-if [ \$? -eq 0 ]; then
-    eval \"\$__mamba_setup\"
-else
-    alias micromamba=\"\$MAMBA_EXE\"  # Fallback on help from mamba activate
-fi
-unset __mamba_setup
-# <<< mamba initialize <<<
-export PATH=\"${INSTALL_ROOT_PREFIX}/micromamba/bin:\${PATH}\"
-# configuration
-export \\
-    CONDA_ENVS_DIRS=\"\${MAMBA_ROOT_PREFIX}/envs\" \\
-    CONDA_PKGS_DIRS=\"\${MAMBA_ROOT_PREFIX}/pkgs\"
 
 # bat
 export BAT_THEME=\"Dracula\"
@@ -201,15 +163,6 @@ source <(fzf --zsh)
 
 # Direnv
 eval \"\$(direnv hook zsh)\"
-
-# UV
-export UV_ROOT_DIR=\"${INSTALL_ROOT_PREFIX}/uv\"
-export \\
-    UV_PYTHON_INSTALL_DIR=\"\${UV_ROOT_DIR}/python\" \\
-    UV_TOOL_DIR=\"\${UV_ROOT_DIR}/tool\" \\
-    UV_CACHE_DIR=\"\${UV_ROOT_DIR}/cache\"
-# autocompletion
-eval \"\$(uv generate-shell-completion zsh)\"
 
 # Alias
 # lsd
