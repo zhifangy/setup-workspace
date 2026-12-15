@@ -25,34 +25,22 @@ fi
 brew tap rundel/quarto-cli
 # install yq for parsing yaml format
 brew list --formula yq &> /dev/null || brew install yq
-# formula packages
-dep_formulas=($(yq '.dependencies.formulas[]' ${SCRIPT_ROOT_PREFIX}/misc/systools_macos.yml))
-# cask packages
-dep_casks=($(yq '.dependencies.casks[]' ${SCRIPT_ROOT_PREFIX}/misc/systools_macos.yml))
-# get installed packages
-installed_formulas=$(brew list --formula --full-name)
-installed_casks=$(brew list --cask --full-name)
-# find the missing packages
-missing_formulas=()
-missing_casks=()
-for p in "${dep_formulas[@]}"; do
-    if ! echo "${installed_formulas}" | grep -q "^${p}\(@.*\)*$"; then
-        missing_formulas[${#missing_formulas[@]}]="${p}"
+
+# Read formulae and casks from the same list
+dependencies=$(yq -r '.dependencies[]' "${SCRIPT_ROOT_PREFIX}/misc/systools_macos.yml")
+installed_packages=$(brew list --full-name -1)
+
+# Allow unversioned dependencies to match installed versions such as python@3.13
+missing_packages=()
+while IFS= read -r p; do
+    if ! grep -Eq "^${p}(@.*)?$" <<< "$installed_packages"; then
+        missing_packages+=("$p")
     fi
-done
-for p in "${dep_casks[@]}"; do
-    if ! echo "${installed_casks}" | grep -q "^${p}\(@.*\)*$"; then
-        missing_casks[${#missing_casks[@]}]="${p}"
-    fi
-done
-# install missing packages if any
-if [ "${#missing_formulas[@]}" -gt 0 ]; then
-    echo "Installing missing dependencies: ${missing_formulas[*]} ..."
-    brew install "${missing_formulas[@]}"
-fi
-if [ "${#missing_casks[@]}" -gt 0 ]; then
-    echo "Installing missing dependencies: ${missing_casks[*]} ..."
-    brew install --cask "${missing_casks[@]}"
+done <<< "$dependencies"
+
+if [ "${#missing_packages[@]}" -gt 0 ]; then
+    echo "Installing missing dependencies: ${missing_packages[*]} ..."
+    brew install "${missing_packages[@]}"
 fi
 
 # Cleanup
