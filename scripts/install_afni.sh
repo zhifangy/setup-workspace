@@ -18,7 +18,6 @@ export PATH="${INSTALL_PREFIX}:${PATH}"
 
 # Cleanup old installation
 if [ -d ${INSTALL_PREFIX} ]; then echo "Cleanup old AFNI installation..." && rm -rf ${INSTALL_PREFIX}; fi
-if [ -d ${BUILD_DIR} ]; then echo "Cleanup old AFNI build directory..." && rm -rf ${BUILD_DIR}; fi
 if [ -d ~/.afni/help ]; then echo "Cleanup old AFNI help files ..." && rm -rf ~/.afni/help; fi
 if [ -f ~/.afnirc ]; then echo "Cleanup old AFNI rc files ..." && rm ~/.afnirc; fi
 if [ -f ~/.sumarc ]; then echo "Cleanup old SUMA rc files ..." && rm ~/.sumarc; fi
@@ -72,6 +71,7 @@ if [ "${#missing_casks[@]}" -gt 0 ]; then
 fi
 
 # Install AFNI
+if [ -d "${BUILD_DIR}" ]; then echo "Cleanup old AFNI build directory..." && rm -rf "${BUILD_DIR}"; fi
 echo "Installing AFNI from source code (building for apple aarch64)..."
 curl -s https://afni.nimh.nih.gov/pub/dist/bin/misc/@update.afni.binaries | \
     tcsh -s - -no_recur -package anyos_text_atlas -bindir ${INSTALL_PREFIX}
