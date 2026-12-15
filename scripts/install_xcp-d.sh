@@ -5,7 +5,7 @@ set -e
 source "$(cd "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/utils.sh" && init_setup
 # Set environment variables
 INSTALL_PREFIX="$(eval "echo ${INSTALL_ROOT_PREFIX}/xcp-d")"
-XCPD_VERSION=${XCPD_VERSION:-26.2.0}
+XCPD_VERSION=${XCPD_VERSION:-26.3.0}
 # apptainer
 export APPTAINER_TMPDIR="/tmp"
 export APPTAINER_CACHEDIR="$(eval "echo ${INSTALL_ROOT_PREFIX}/apptainer")"
@@ -70,7 +70,7 @@ fi
 # Build image
 mkdir -p ${INSTALL_PREFIX}
 IMG_PREFIX="${INSTALL_PREFIX}/xcp-d_v${XCPD_VERSION}.sif"
-apptainer build ${IMG_PREFIX} docker:pennlinc/xcp_d:${XCPD_VERSION}
+apptainer build ${IMG_PREFIX} docker://pennlinc/xcp_d:${XCPD_VERSION}
 
 # Cleanup
 apptainer cache clean -f
