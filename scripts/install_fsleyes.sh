@@ -12,8 +12,8 @@ if [ -d ${INSTALL_PREFIX} ]; then echo "Cleanup old FSLeyes installation..." && 
 
 # Install
 echo "Installing fsleyes ..."
-pixi init ${INSTALL_PREFIX} && \
-pixi add --manifest-path ${INSTALL_PREFIX}/pixi.toml "fsleyes>=1.15" && \
+pixi init ${INSTALL_PREFIX}
+pixi add --manifest-path ${INSTALL_PREFIX}/pixi.toml "fsleyes>=1.15"
 pixi install --manifest-path ${INSTALL_PREFIX}/pixi.toml
 
 # Symlink binary files

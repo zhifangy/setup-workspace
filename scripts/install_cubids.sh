@@ -12,10 +12,10 @@ if [ -d ${INSTALL_PREFIX} ]; then echo "Cleanup old CuBIDS installation..." && r
 
 # Install
 echo "Installing CuBIDS ..."
-pixi init ${INSTALL_PREFIX} && \
-pixi add --manifest-path ${INSTALL_PREFIX}/pixi.toml "python=3.12.*" && \
-pixi add --manifest-path ${INSTALL_PREFIX}/pixi.toml "deno>=2.9" && \
-pixi add --manifest-path ${INSTALL_PREFIX}/pixi.toml --pypi "cubids>=1.2" && \
+pixi init ${INSTALL_PREFIX}
+pixi add --manifest-path ${INSTALL_PREFIX}/pixi.toml "python=3.12.*"
+pixi add --manifest-path ${INSTALL_PREFIX}/pixi.toml "deno>=2.9"
+pixi add --manifest-path ${INSTALL_PREFIX}/pixi.toml --pypi "cubids>=1.2"
 pixi install --manifest-path ${INSTALL_PREFIX}/pixi.toml
 
 # Create wrapper script

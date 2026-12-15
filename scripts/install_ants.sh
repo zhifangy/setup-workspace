@@ -12,8 +12,8 @@ if [ -d ${INSTALL_PREFIX} ]; then echo "Cleanup old ANTs installation..." && rm 
 
 # Install
 echo "Installing ants ..."
-pixi init ${INSTALL_PREFIX} && \
-pixi add --manifest-path ${INSTALL_PREFIX}/pixi.toml "ants>=2.6.2" && \
+pixi init ${INSTALL_PREFIX}
+pixi add --manifest-path ${INSTALL_PREFIX}/pixi.toml "ants>=2.6.2"
 pixi install --manifest-path ${INSTALL_PREFIX}/pixi.toml
 
 # Symlink binary files

@@ -40,8 +40,8 @@ if [ -d "${INSTALL_PREFIX}" ]; then echo "Cleanup old Convert3D installation..."
 
 # Install
 echo "Installing convert3d ..."
-pixi init ${INSTALL_PREFIX} && \
-pixi add --manifest-path ${INSTALL_PREFIX}/pixi.toml "convert3d>=1.4.2" && \
+pixi init ${INSTALL_PREFIX}
+pixi add --manifest-path ${INSTALL_PREFIX}/pixi.toml "convert3d>=1.4.2"
 pixi install --manifest-path ${INSTALL_PREFIX}/pixi.toml
 
 # Symlink binary files
