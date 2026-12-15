@@ -6,7 +6,8 @@ source "$(cd "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/utils.sh" && init_setup
 
 # Install on-my-zsh
 if [ ! -d ~/.oh-my-zsh ]; then
-    sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+    installer=$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)
+    sh -c "$installer"
 fi
 # Install zsh plugin
 if [ ! -d ~/.oh-my-zsh/custom/plugins/autoupdate ]; then

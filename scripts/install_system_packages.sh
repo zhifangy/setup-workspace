@@ -16,7 +16,8 @@ if [ -x "/opt/homebrew/bin/brew" ]; then
     fi
 else
     echo "Homebrew is not installed. Installing Homebrew ..."
-    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+    installer=$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)
+    /bin/bash -c "$installer"
 fi
 eval "$(/opt/homebrew/bin/brew shellenv)"
 
