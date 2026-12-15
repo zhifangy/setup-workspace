@@ -12,11 +12,9 @@ get_os_type() {
     if [ "$OS_NAME" = "Darwin" ] && [ "$ARCH_NAME" = "arm64" ]; then
         OS_TYPE="macos"
     # Check for RHEL 8 x86
-    elif [ "$OS_NAME" = "Linux" ] && [ -f /etc/redhat-release ] && [ "$ARCH_NAME" = "x86_64" ]; then
-        # Verify it's RHEL 8
-        if grep -q "release 8" /etc/redhat-release; then
-            OS_TYPE="rhel8"
-        fi
+    elif [ "$OS_NAME" = "Linux" ] && [ -f /etc/redhat-release ] && \
+        [ "$ARCH_NAME" = "x86_64" ] && grep -q "release 8" /etc/redhat-release; then
+        OS_TYPE="rhel8"
     else
         >&2 echo "Unsupported OS or architecture."
         exit 1
