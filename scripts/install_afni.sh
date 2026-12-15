@@ -12,7 +12,9 @@ if [ "$OS_TYPE" == "macos" ]; then
     BUILD_DIR="${INSTALL_ROOT}/build_afni"
 elif [ "$OS_TYPE" == "rhel8" ]; then
     PKG_VERSION=linux_rocky_8
-    SYSTOOLS_DIR=${SYSTOOLS_DIR:-${INSTALL_ROOT}/pixi/envs/systools}
+    export PIXI_HOME=${PIXI_HOME:-${INSTALL_ROOT}/pixi}
+    SYSTOOLS_ENV=${SYSTOOLS_ENV:-systools}
+    SYSTOOLS_DIR=${SYSTOOLS_DIR:-${PIXI_HOME}/envs/${SYSTOOLS_ENV}}
 fi
 export PATH="${INSTALL_PREFIX}:${PATH}"
 
@@ -96,7 +98,8 @@ deps_pkgs=(
     "openmotif" "gsl" "netpbm" "libjpeg-turbo" "libpng" "libglu" "xorg-libxpm" \
     "xorg-libxi" "glib2-conda-x86_64" "mesa-libglw-devel-cos7-x86_64" "xorg-x11-server-xvfb-conda-x86_64" "libxfont2"
 )
-installed_pkgs=$(yq ".envs.${SYSTOOLS_ENV}.dependencies | keys | .[]" "${PIXI_HOME}/manifests/pixi-global.toml")
+installed_pkgs=$(pixi exec --spec go-yq -- yq ".envs.${SYSTOOLS_ENV}.dependencies | keys | .[]" \
+    "${PIXI_HOME}/manifests/pixi-global.toml")
 missing_pkgs=()
 for p in "${deps_pkgs[@]}"; do
     if ! echo "${installed_pkgs}" | grep -q "^${p}$"; then
@@ -105,7 +108,7 @@ for p in "${deps_pkgs[@]}"; do
 done
 if [ ${#missing_pkgs[@]} -ne 0 ]; then
     echo "Installing missing dependencies: ${missing_pkgs[*]} ..."
-    pixi global add --environment ${SYSTOOLS_ENV} "${missing_pkgs[@]}"
+    pixi global add --environment "${SYSTOOLS_ENV}" "${missing_pkgs[@]}"
     pixi clean cache -y
 fi
 # install openssl 1.0.2 for Xvfb
