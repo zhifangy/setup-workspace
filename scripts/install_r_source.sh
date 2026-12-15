@@ -160,8 +160,13 @@ local({
 EOF
 # Build the arrow package from source against the systools environment.
 # set this in the site Renviron so it applies to every package installation
-SYSTOOLS_DIR_RENVIRON="${INSTALL_ROOT_PREFIX}/pixi/envs/systools"
-if [ "${INSTALL_ROOT}/pixi/envs/systools" != "${SYSTOOLS_DIR}" ]; then SYSTOOLS_DIR_RENVIRON="${SYSTOOLS_DIR}"; fi
+# Renviron only expands the ${VAR} form, so keep the unexpanded prefix only if it uses that form
+renviron_pattern='^([^$]|\$\{[a-zA-Z_][a-zA-Z0-9_]*\})*$'
+SYSTOOLS_DIR_RENVIRON="${SYSTOOLS_DIR}"
+if [ "${INSTALL_ROOT}/pixi/envs/systools" == "${SYSTOOLS_DIR}" ] && \
+    [[ "${INSTALL_ROOT_PREFIX}" != "~"* && "${INSTALL_ROOT_PREFIX}" =~ $renviron_pattern ]]; then
+    SYSTOOLS_DIR_RENVIRON="${INSTALL_ROOT_PREFIX}/pixi/envs/systools"
+fi
 cat <<EOF > "${R_ROOT_PREFIX}/lib64/R/etc/Renviron.site"
 ## Apache Arrow: build libarrow from source with all optional features
 ## (EXTRA_CMAKE_FLAGS can be overridden in ~/.Renviron)
