@@ -1,82 +1,115 @@
 dependencies:
-  # Compilation tools
+  # Compilers and build tools
+  - autoconf
+  - cmake
   - gcc
   - llvm
-  - cmake
-  - autoconf
   - pkgconf
-  # Utilities
+  - swig
+
+  # Language runtimes and development tools
+  - node
+  - openjdk
+  - pixi
+  - python
+  - ruff
+  - tcl-tk
+  - ty
+
+  # Shell and command-line utilities
   - bash
-  - wget
-  - curl
-  - rclone
-  - vim
-  - git
-  - htop
+  - bat
   - btop
+  - direnv
+  - fzf
+  - htop
+  - lsd
+  - starship
   - tree
+  - vim
+  - yq
+
+  # Version control and diffs
+  - difftastic
+  - git
+  - git-annex
+  - git-lfs
+
+  # Networking and cloud tools
+  - autossh
+  - awscli
+  - curl
+  - openconnect
+  - wget
+
+  # FUSE and remote filesystems
+  - gromgit/fuse/rclone-mac
+  - gromgit/fuse/sshfs-mac
+  - macfuse
+
+  # Documentation and publishing
   - pandoc
   - rundel/quarto-cli/quarto
-  - fzf
-  - bat
-  - yq
-  - lsd
-  - difftastic
-  - direnv
-  - pixi
-  - ruff
-  - uv
-  - awscli
-  - sevenzip
-  - starship
-  - thefuck
-  - autossh
-  - gromgit/fuse/sshfs-mac
-  # Libraries and tools
-  - glib
-  - python
-  - node
-  - tcl-tk
-  - swig
-  - libffi
-  - readline
-  - zlib
+  - texinfo
+
+  # Media tools
+  - ffmpeg
+  - media-info
+  - netpbm
+  - yt-dlp
+
+  # Archives and compression
   - bzip2
-  - xz
   - libdeflate
+  - sevenzip
+  - xz
+  - zlib
+
+  # System libraries
+  - glib
+  - libffi
+  - libusb
+  - readline
+
+  # Text processing and XML
+  - expat
   - gettext
   - icu4c
   - libiconv
-  - expat
+  - libxml2
   - pcre2
-  - openjdk
-  - openblas
-  - open-mpi
-  - libomp
-  - tbb
+
+  # Scientific computing and parallelism
   - gsl
-  - fontconfig
-  - freetype
-  - texinfo
+  - libomp
+  - open-mpi
+  - openblas
+  - tbb
+
+  # Data storage and databases
   - hdf5
   - mariadb-connector-c
   - postgresql
+
+  # Graphics, images, and fonts
   - cairo
-  - libpng
+  - fontconfig
+  - freetype
   - jpeg
   - jpeg-turbo
-  - openmotif
-  - pixman
+  - libpng
   - mesa
   - mesa-glu
+  - pixman
+
+  # X11 and Motif
   - libx11
-  - libxt
-  - libxpm
-  - libxext
   - libxau
   - libxcb
   - libxdmcp
+  - libxext
+  - libxpm
   - libxrender
-  # System applications
+  - libxt
+  - openmotif
   - xquartz
-  - macfuse
