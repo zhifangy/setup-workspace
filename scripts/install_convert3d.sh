@@ -41,7 +41,8 @@ if [ -d "${INSTALL_PREFIX}" ]; then echo "Cleanup old Convert3D installation..."
 # Install
 echo "Installing convert3d ..."
 pixi init "${INSTALL_PREFIX}"
-pixi add --manifest-path "${INSTALL_PREFIX}/pixi.toml" "convert3d>=1.4.2"
+# Match the ITK version convert3d 1.4.2 was built against to avoid factory version warnings
+pixi add --manifest-path "${INSTALL_PREFIX}/pixi.toml" "convert3d>=1.4.2" "libitk==5.4.0"
 pixi install --manifest-path "${INSTALL_PREFIX}/pixi.toml"
 
 # Symlink binary files
