@@ -155,8 +155,8 @@ export SYSTOOLS_DIR=\"${INSTALL_ROOT_PREFIX}/pixi/envs/\${SYSTOOLS_ENV}\"
 
 # Compiler configuration
 source \"\${SYSTOOLS_DIR}/activate_systools.sh\"
-export LD_LIBRARY_PATH=\"\${SYSTOOLS_DIR}/lib:\${SYSTOOLS_DIR}/x86_64-conda-linux-gnu/sysroot/usr/lib64:\${LD_LIBRARY_PATH}\"
-export PKG_CONFIG_PATH=\"\${SYSTOOLS_DIR}/lib/pkgconfig:\${PKG_CONFIG_PATH}\"
+export LD_LIBRARY_PATH=\"\${SYSTOOLS_DIR}/lib\${LD_LIBRARY_PATH:+:\${LD_LIBRARY_PATH}}\"
+export PKG_CONFIG_PATH=\"\${SYSTOOLS_DIR}/lib/pkgconfig\${PKG_CONFIG_PATH:+:\${PKG_CONFIG_PATH}}\"
 
 # bat
 export BAT_THEME=\"Dracula\"

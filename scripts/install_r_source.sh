@@ -187,5 +187,5 @@ Add following lines to .zshrc:
 export R_ROOT_PREFIX=\"${INSTALL_ROOT_PREFIX}/r\"
 export PATH=\"\${R_ROOT_PREFIX}/bin:\${PATH}\"
 # make sure libR.so can be found
-export LD_LIBRARY_PATH=\"${INSTALL_ROOT_PREFIX}/r/lib64/R/lib:\${LD_LIBRARY_PATH}\"
+export LD_LIBRARY_PATH=\"\${R_ROOT_PREFIX}/lib64/R/lib\${LD_LIBRARY_PATH:+:\${LD_LIBRARY_PATH}}\"
 "

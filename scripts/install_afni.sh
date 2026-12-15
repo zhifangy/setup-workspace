@@ -86,7 +86,7 @@ export PATH=\"\${AFNI_DIR}:\${PATH}\"
 # command completion
 if [ -f \${HOME}/.afni/help/all_progs.COMP.zsh ]; then source \${HOME}/.afni/help/all_progs.COMP.zsh; fi
 # look for shared libraries under flat_namespace
-export DYLD_LIBRARY_PATH=\"\${DYLD_LIBRARY_PATH}:/opt/X11/lib/flat_namespace\"
+export DYLD_LIBRARY_PATH=\"\${DYLD_LIBRARY_PATH:+\${DYLD_LIBRARY_PATH}:}/opt/X11/lib/flat_namespace\"
 # do not log commands
 export AFNI_DONT_LOGFILE=YES
 "
@@ -157,7 +157,7 @@ export PATH=\"\${AFNI_DIR}:\${PATH}:\${AFNI_DIR}/deps/bin\"
 # command completion
 if [ -f \${HOME}/.afni/help/all_progs.COMP.zsh ]; then source \${HOME}/.afni/help/all_progs.COMP.zsh; fi
 # add deps directory in LD_LIBRARY_PATH
-export LD_LIBRARY_PATH=\"\${LD_LIBRARY_PATH}:\${AFNI_DIR}/deps/lib\"
+export LD_LIBRARY_PATH=\"\${LD_LIBRARY_PATH:+\${LD_LIBRARY_PATH}:}\${AFNI_DIR}/deps/lib\"
 # do not log commands
 export AFNI_DONT_LOGFILE=YES
 "
