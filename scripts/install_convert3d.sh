@@ -5,8 +5,7 @@ set -e
 source "$(cd "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/utils.sh" && init_setup
 # Set environment variables
 INSTALL_PREFIX="$(eval "echo ${INSTALL_ROOT_PREFIX}/convert3d")"
-ENV_PREFIX=${INSTALL_PREFIX}/env
-C3D_VERSION=${C3D_VERSION:-1.4.2}
+C3D_VERSION=${C3D_VERSION:-1.4.6}
 
 
 if [ "$OS_TYPE" == "macos" ]; then
@@ -37,27 +36,20 @@ export PATH=\"${INSTALL_ROOT_PREFIX}/convert3d/Convert3DGUI.app/Contents/bin:\${
 
 elif [ "$OS_TYPE" == "rhel8" ]; then
 # Cleanup old installation
-command -v micromamba &> /dev/null || { echo "Error: micromamba is not installed." >&2; exit 1; }
-if [ $(micromamba env list | grep -c ${ENV_PREFIX}) -ne 0 ]; then
-    echo "Cleanup old environment ${ENV_PREFIX}..."
-    micromamba env remove -p ${ENV_PREFIX} -yq
-fi
-if [ -d ${INSTALL_PREFIX} ]; then rm -rf ${INSTALL_PREFIX}; fi
+if [ -d "${INSTALL_PREFIX}" ]; then echo "Cleanup old Convert3D installation..." && rm -rf "${INSTALL_PREFIX}"; fi
 
 # Install
-echo "Installing convert3d from conda-forge..."
-micromamba create -p ${ENV_PREFIX} -c conda-forge -yq convert3d
+echo "Installing convert3d ..."
+pixi init ${INSTALL_PREFIX} && \
+pixi add --manifest-path ${INSTALL_PREFIX}/pixi.toml "convert3d>=1.4.2" && \
+pixi install --manifest-path ${INSTALL_PREFIX}/pixi.toml
 
 # Symlink binary files
-# to avoid environment conflict (e.g., zlib, clang), all binaries will be symlinked to separate directories
 mkdir -p ${INSTALL_PREFIX}/bin
-FILE_LIST=$(grep -v "_path" $(ls ${ENV_PREFIX}/conda-meta/convert3d*) | grep -o "bin/.*[A-Z|a-z|0-9]")
+FILE_LIST=$(grep -v "_path" $(ls ${INSTALL_PREFIX}/.pixi/envs/default/conda-meta/convert3d*) | grep -o "bin/.*[A-Z|a-z|0-9]")
 while IFS='' read -r p; do
-    ln -s ${ENV_PREFIX}/${p} ${INSTALL_PREFIX}/${p}
+    ln -s ${INSTALL_PREFIX}/.pixi/envs/default/${p} ${INSTALL_PREFIX}/${p}
 done < <(printf '%s\n' "$FILE_LIST")
-
-# Cleanup
-micromamba clean -yaq
 
 # Add following lines into .zshrc
 echo "
