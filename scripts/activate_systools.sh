@@ -1,8 +1,8 @@
 #!/bin/bash
 
 if [ -z "${SYSTOOLS_DIR}" ]; then
-  echo "SYSTOOLS_DIR is not set." >&2
-  return 1
+    echo "SYSTOOLS_DIR is not set." >&2
+    return 1
 fi
 
 # Switch CONDA_PREFIX

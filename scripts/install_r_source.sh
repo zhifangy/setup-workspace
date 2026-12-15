@@ -144,18 +144,18 @@ elif [ "$OS_TYPE" == "rhel8" ]; then
 cat <<EOF >> "${R_ROOT_PREFIX}/lib64/R/library/base/R/Rprofile"
 ## Set the default HTTP user agent
 local({
-  os_identifier <- if (file.exists("/etc/os-release")) {
-    os <- readLines("/etc/os-release")
-    id <- gsub('^ID=|"', "", grep("^ID=", os, value = TRUE))
-    version <- gsub('^VERSION_ID=|"', "", grep("^VERSION_ID=", os, value = TRUE))
-    sprintf("%s-%s", id, version)
-  } else {
-    "${OS_IDENTIFIER}"
-  }
-  options(HTTPUserAgent = sprintf(
-    "R/%s (%s) R (%s)", getRversion(), os_identifier,
-    paste(getRversion(), R.version\$platform, R.version\$arch, R.version\$os)
-  ))
+    os_identifier <- if (file.exists("/etc/os-release")) {
+        os <- readLines("/etc/os-release")
+        id <- gsub('^ID=|"', "", grep("^ID=", os, value = TRUE))
+        version <- gsub('^VERSION_ID=|"', "", grep("^VERSION_ID=", os, value = TRUE))
+        sprintf("%s-%s", id, version)
+    } else {
+        "${OS_IDENTIFIER}"
+    }
+    options(HTTPUserAgent = sprintf(
+        "R/%s (%s) R (%s)", getRversion(), os_identifier,
+        paste(getRversion(), R.version\$platform, R.version\$arch, R.version\$os)
+    ))
 })
 EOF
 # Build the arrow package from source against the systools environment.

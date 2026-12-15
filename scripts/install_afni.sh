@@ -29,7 +29,7 @@ options(Ncpus=${N_CPUS})
 deps <- c('afex', 'phia', 'snow', 'nlme', 'lmerTest', 'gamm4', 'data.table', 'paran', 'psych', 'corrplot', 'metafor')
 missing_pkgs <- setdiff(deps, rownames(installed.packages()))
 if (length(missing_pkgs) > 0) {
-  pak::pkg_install(missing_pkgs, lib=\"${R_LIBS}\");
+    pak::pkg_install(missing_pkgs, lib=\"${R_LIBS}\");
 }
 # Cleanup cache
 pak::cache_clean()
