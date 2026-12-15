@@ -23,6 +23,8 @@ perl "${INSTALL_PREFIX}"/install-tl-*/install-tl -no-interaction -no-continue \
     --scheme=scheme-bookpub \
     -texdir="${INSTALL_PREFIX}" \
     -texuserdir="${INSTALL_PREFIX}/texmf-user"
+# Use the CTAN redirector instead of the mirror install-tl picked
+tlmgr option repository https://mirror.ctan.org/systems/texlive/tlnet
 
 # Install additional packages
 tlmgr install xetex
