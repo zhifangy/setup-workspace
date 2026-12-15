@@ -74,6 +74,15 @@ case "$1" in
         pixi update --manifest-path $(eval "echo ${INSTALL_ROOT_PREFIX}/fsleyes/pixi.toml") fsleyes && \
         pixi install --manifest-path $(eval "echo ${INSTALL_ROOT_PREFIX}/fsleyes/pixi.toml")
         ;;
+    "convert3d")
+        if [ "$OS_TYPE" == "macos" ]; then
+            bash "${SCRIPT_ROOT_PREFIX}/scripts/install_convert3d.sh"
+        elif [ "$OS_TYPE" == "rhel8" ]; then
+            manifest="$(eval "echo ${INSTALL_ROOT_PREFIX}/convert3d/pixi.toml")"
+            pixi update --manifest-path "$manifest" convert3d
+            pixi install --manifest-path "$manifest"
+        fi
+        ;;
     *)
         echo "Invalid installation option."
         exit 1
