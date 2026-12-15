@@ -4,11 +4,11 @@ set -e
 # Initialize environment
 source "$(cd "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/utils.sh" && init_setup
 # Set environment variables
-INSTALL_PREFIX="$(eval "echo ${INSTALL_ROOT_PREFIX}/xcp-d")"
+INSTALL_PREFIX="${INSTALL_ROOT}/xcp-d"
 XCPD_VERSION=${XCPD_VERSION:-26.3.0}
 # apptainer
 export APPTAINER_TMPDIR="/tmp"
-export APPTAINER_CACHEDIR="$(eval "echo ${INSTALL_ROOT_PREFIX}/apptainer")"
+export APPTAINER_CACHEDIR="${INSTALL_ROOT}/apptainer"
 # clear enviroment variables that may interference build process
 export SINGULARITY_BIND=
 export APPTAINER_BIND=
@@ -23,8 +23,8 @@ fi
 command -v apptainer &> /dev/null || { echo "Error: Apptainer is not installed or not included in the PATH." >&2; exit 1; }
 
 # Cleanup old images
-OLD_IMG=($(ls ${INSTALL_PREFIX}/xcp-d_*.sif 2>/dev/null || true))
-if [ ${#OLD_IMG[@]} -gt 0 ]; then
+OLD_IMG=("${INSTALL_PREFIX}"/xcp-d_*.sif)
+if [ -f "${OLD_IMG[0]}" ]; then
     echo "Found the following old images in ${INSTALL_PREFIX}:"
     # List the files with indices
     for i in "${!OLD_IMG[@]}"; do
@@ -68,9 +68,9 @@ if [ ${#OLD_IMG[@]} -gt 0 ]; then
 fi
 
 # Build image
-mkdir -p ${INSTALL_PREFIX}
+mkdir -p "${INSTALL_PREFIX}"
 IMG_PREFIX="${INSTALL_PREFIX}/xcp-d_v${XCPD_VERSION}.sif"
-apptainer build ${IMG_PREFIX} docker://pennlinc/xcp_d:${XCPD_VERSION}
+apptainer build "${IMG_PREFIX}" docker://pennlinc/xcp_d:${XCPD_VERSION}
 
 # Cleanup
 apptainer cache clean -f

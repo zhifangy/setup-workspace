@@ -23,6 +23,26 @@ get_os_type() {
 
 }
 
+# Expand home directories and variable references without splitting the path.
+resolve_install_root() {
+    local path="$1" home_part name result=""
+    local home_pattern='^~[a-zA-Z0-9_.-]*$'
+    local var_pattern='\$\{([a-zA-Z_][a-zA-Z0-9_]*)\}|\$([a-zA-Z_][a-zA-Z0-9_]*)'
+
+    home_part=${path%%/*}
+    if [[ "$home_part" =~ $home_pattern ]]; then
+        # Only the validated ~ or ~user component needs shell expansion.
+        eval "result=$home_part"
+        path=${path#"$home_part"}
+    fi
+    while [[ "$path" =~ $var_pattern ]]; do
+        name=${BASH_REMATCH[1]:-${BASH_REMATCH[2]}}
+        result+="${path%%"${BASH_REMATCH[0]}"*}${!name}"
+        path=${path#*"${BASH_REMATCH[0]}"}
+    done
+    printf '%s\n' "$result$path"
+}
+
 get_install_root_prefix() {
 
     # root directory to install everything
@@ -30,6 +50,8 @@ get_install_root_prefix() {
         echo "INSTALL_ROOT_PREFIX is not set or is empty. Defaulting to \${HOME}/Softwares."
         export INSTALL_ROOT_PREFIX='${HOME}/Softwares'
     fi
+    # Keep the original prefix for generated shell configuration.
+    INSTALL_ROOT=$(resolve_install_root "$INSTALL_ROOT_PREFIX")
 
 }
 

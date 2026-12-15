@@ -14,7 +14,7 @@ export \
     N_CPUS="${N_CPUS:-8}" \
     CRAN=${CRAN:-${DEFAULT_CRAN}} \
     CRAN_SOURCE=${CRAN_SOURCE:-${DEFAULT_CRAN_SOURCE}} \
-    R_LIBS="$(eval "echo ${INSTALL_ROOT_PREFIX}/renv")"
+    R_LIBS="${INSTALL_ROOT}/renv"
 export \
     PKG_CRAN_MIRROR="$CRAN" \
     PKG_LIBRARY="$R_LIBS" \
@@ -23,17 +23,17 @@ export \
 export MAKEFLAGS="${MAKEFLAGS:--j${N_CPUS}}"
 
 # Check if python environment is installed and in the PATH
-if ! echo "$PATH" | tr ':' '\n' | grep -q "$(eval "echo ${INSTALL_ROOT_PREFIX}/pyenv")"; then
+if ! echo "$PATH" | tr ':' '\n' | grep -Fq "${INSTALL_ROOT}/pyenv"; then
     echo "ERROR: Python environment (pyenv) is not installed or not present in the PATH (required by IRkernel)."
     exit 1
 fi
 
 # Cleanup old r environment
-if [ -d ${R_LIBS} ]; then echo "Cleanup old r environment..." && rm -rf ${R_LIBS}; fi
+if [ -d "${R_LIBS}" ]; then echo "Cleanup old r environment..." && rm -rf "${R_LIBS}"; fi
 
 # Prepare environment
 echo "R environment location: ${R_LIBS}"
-mkdir -p ${R_LIBS}
+mkdir -p "${R_LIBS}"
 # prerequisite package
 R_ENVIRON_USER=/dev/null Rscript --no-init-file -e "install.packages(c('pak', 'RcppTOML'), lib='${R_LIBS}', repos='${CRAN}', clean=TRUE)"
 

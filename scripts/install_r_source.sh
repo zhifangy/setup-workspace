@@ -4,8 +4,8 @@ set -e
 # Initialize environment
 source "$(cd "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/utils.sh" && init_setup
 # Set environment variables
-R_ROOT_PREFIX=${R_ROOT_PREFIX:-$(eval "echo ${INSTALL_ROOT_PREFIX}/r")}
-R_BUILD_DIR=${R_BUILD_DIR:-$(eval "echo ${INSTALL_ROOT_PREFIX}/r_build")}
+R_ROOT_PREFIX=${R_ROOT_PREFIX:-${INSTALL_ROOT}/r}
+R_BUILD_DIR=${R_BUILD_DIR:-${INSTALL_ROOT}/r_build}
 R_VERSION=${R_VERSION:-4.6.2}
 N_CPUS=${N_CPUS:-8}
 if [ "$OS_TYPE" == "rhel8" ]; then OS_IDENTIFIER=${OS_IDENTIFIER:-"rhel-8.8"}; fi
@@ -18,7 +18,7 @@ if ! command -v tex &> /dev/null; then
 fi
 
 # Cleanup old compilation directory
-if [ -d ${R_BUILD_DIR} ]; then echo "Cleanup old R compilation directory..." && rm -rf ${R_BUILD_DIR}; fi
+if [ -d "${R_BUILD_DIR}" ]; then echo "Cleanup old R compilation directory..." && rm -rf "${R_BUILD_DIR}"; fi
 
 
 if [ "$OS_TYPE" == "macos" ]; then
@@ -85,7 +85,7 @@ export \
 
 elif [ "$OS_TYPE" == "rhel8" ]; then
 # Use compilers and libraries from the pixi systools environment
-SYSTOOLS_DIR=${SYSTOOLS_DIR:-$(eval "echo ${INSTALL_ROOT_PREFIX}/pixi/envs/systools")}
+SYSTOOLS_DIR=${SYSTOOLS_DIR:-${INSTALL_ROOT}/pixi/envs/systools}
 if [ ! -x "${SYSTOOLS_DIR}/bin/clang" ]; then
     echo "ERROR: systools environment not found at ${SYSTOOLS_DIR}."
     exit 1
@@ -99,8 +99,8 @@ CONFIGURE_OPTIONS="\
     --with-blas \
     --with-x \
     --with-tcltk \
-    --with-tcl-config=${SYSTOOLS_DIR}/lib/tclConfig.sh \
-    --with-tk-config=${SYSTOOLS_DIR}/lib/tkConfig.sh \
+    --with-tcl-config=\"${SYSTOOLS_DIR}/lib/tclConfig.sh\" \
+    --with-tk-config=\"${SYSTOOLS_DIR}/lib/tkConfig.sh\" \
     --with-cairo \
     --enable-java"
 # R compilation environment variable
@@ -117,18 +117,18 @@ export \
 fi
 
 # Download R source code
-mkdir -p ${R_BUILD_DIR}
-wget -q https://cloud.r-project.org/src/base/R-4/R-${R_VERSION}.tar.gz -P ${R_BUILD_DIR}
-tar -xzf ${R_BUILD_DIR}/R-${R_VERSION}.tar.gz -C ${R_BUILD_DIR}
-cd ${R_BUILD_DIR}/R-*/
+mkdir -p "${R_BUILD_DIR}"
+wget -q https://cloud.r-project.org/src/base/R-4/R-${R_VERSION}.tar.gz -P "${R_BUILD_DIR}"
+tar -xzf "${R_BUILD_DIR}/R-${R_VERSION}.tar.gz" -C "${R_BUILD_DIR}"
+cd "${R_BUILD_DIR}"/R-*/
 
 # Build R from source
-echo ${CONFIGURE_OPTIONS} | xargs ./configure --prefix=${R_ROOT_PREFIX}
+echo "${CONFIGURE_OPTIONS}" | xargs ./configure --prefix="${R_ROOT_PREFIX}"
 make -j${N_CPUS}
 
 # Install R
 # remove old installation if existed
-if [ -d ${R_ROOT_PREFIX} ]; then echo "Cleanup old R installation..." && rm -rf ${R_ROOT_PREFIX}; fi
+if [ -d "${R_ROOT_PREFIX}" ]; then echo "Cleanup old R installation..." && rm -rf "${R_ROOT_PREFIX}"; fi
 # install to prefix directory
 make install
 
@@ -136,15 +136,15 @@ make install
 # Post installation configuration
 if [ "$OS_TYPE" == "macos" ]; then
 # replace gcc to version independent path in Makeconf file
-sed -i '' "s|$(brew --cellar gcc)/$(ls -1 $(brew --cellar gcc))|$(brew --prefix gcc)|g" ${R_ROOT_PREFIX}/lib/R/etc/Makeconf
+sed -i '' "s|$(brew --cellar gcc)/$(ls -1 "$(brew --cellar gcc)")|$(brew --prefix gcc)|g" "${R_ROOT_PREFIX}/lib/R/etc/Makeconf"
 # add additional LD_LIBRARY_PATH (for precompiled packages)
 sed -i '' "/## This is DYLD_FALLBACK_LIBRARY_PATH on Darwin (macOS) and/i\\
 ## Additional library from homebrew\\
 export R_LD_LIBRARY_PATH=\"\${R_LD_LIBRARY_PATH}:$(brew --prefix)/lib:$(brew --prefix gcc)/lib/gcc/current\"
-" ${R_ROOT_PREFIX}/lib/R/etc/ldpaths
+" "${R_ROOT_PREFIX}/lib/R/etc/ldpaths"
 # symlink homebrew installed openblas dylib to R/lib (for precompiled packages)
-ln -s $(brew --prefix openblas)/lib/libopenblas.dylib ${R_ROOT_PREFIX}/lib/R/lib/libRblas.dylib
-ln -s $(brew --prefix openblas)/lib/liblapack.dylib ${R_ROOT_PREFIX}/lib/R/lib/libRlapack.dylib
+ln -s "$(brew --prefix openblas)/lib/libopenblas.dylib" "${R_ROOT_PREFIX}/lib/R/lib/libRblas.dylib"
+ln -s "$(brew --prefix openblas)/lib/liblapack.dylib" "${R_ROOT_PREFIX}/lib/R/lib/libRlapack.dylib"
 # set default package installation preference
 # echo 'options(pkgType = "mac.binary.big-sur-arm64")' > ${R_ROOT_PREFIX}/lib/R/etc/Rprofile.site
 
@@ -154,7 +154,7 @@ elif [ "$OS_TYPE" == "rhel8" ]; then
 # set this in the system Rprofile so it works when R is run with --vanilla.
 # this allows R to use Posit hosted binary packages
 # see details at https://github.com/rstudio/r-builds/blob/main/builder/build.sh
-cat <<EOF >> ${R_ROOT_PREFIX}/lib64/R/library/base/R/Rprofile
+cat <<EOF >> "${R_ROOT_PREFIX}/lib64/R/library/base/R/Rprofile"
 ## Set the default HTTP user agent
 local({
   os_identifier <- if (file.exists("/etc/os-release")) {
@@ -174,8 +174,8 @@ EOF
 # Build the arrow package from source against the systools environment.
 # set this in the site Renviron so it applies to every package installation
 SYSTOOLS_DIR_RENVIRON="${INSTALL_ROOT_PREFIX}/pixi/envs/systools"
-if [ "$(eval "echo ${SYSTOOLS_DIR_RENVIRON}")" != "${SYSTOOLS_DIR}" ]; then SYSTOOLS_DIR_RENVIRON="${SYSTOOLS_DIR}"; fi
-cat <<EOF > ${R_ROOT_PREFIX}/lib64/R/etc/Renviron.site
+if [ "${INSTALL_ROOT}/pixi/envs/systools" != "${SYSTOOLS_DIR}" ]; then SYSTOOLS_DIR_RENVIRON="${SYSTOOLS_DIR}"; fi
+cat <<EOF > "${R_ROOT_PREFIX}/lib64/R/etc/Renviron.site"
 ## Apache Arrow: build libarrow from source with all optional features
 ## (EXTRA_CMAKE_FLAGS can be overridden in ~/.Renviron)
 LIBARROW_BINARY=\${LIBARROW_BINARY:-false}
@@ -185,7 +185,7 @@ EOF
 fi
 
 # Cleanup
-rm -r ${R_BUILD_DIR}
+rm -r "${R_BUILD_DIR}"
 
 # Add following lines into .zshrc
 echo "

@@ -4,21 +4,21 @@ set -e
 # Initialize environment
 source "$(cd "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/utils.sh" && init_setup
 # Set environment variables
-export PY_LIBS="$(eval "echo ${INSTALL_ROOT_PREFIX}/pyenv")"
+export PY_LIBS="${INSTALL_ROOT}/pyenv"
 
 
 # Check Pixi installation
 command -v pixi &> /dev/null || { echo "Error: Pixi is not installed or not included in the PATH." >&2; exit 1; }
 
 # Cleanup old python environment
-if [ -d ${PY_LIBS} ]; then
+if [ -d "${PY_LIBS}" ]; then
     echo "Cleanup old environment ${PY_LIBS}..."
-    rm -rf ${PY_LIBS}
+    rm -rf "${PY_LIBS}"
 fi
 
 # Create python environment
 mkdir -p "${PY_LIBS}" && ln -s "${SCRIPT_ROOT_PREFIX}/misc/pyproject.toml" "${PY_LIBS}/pyproject.toml"
-(cd ${PY_LIBS} && pixi install)
+(cd "${PY_LIBS}" && pixi install)
 
 # Add following lines into .zshrc
 echo "

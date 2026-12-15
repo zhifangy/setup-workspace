@@ -18,11 +18,11 @@ case "$1" in
         zsh -ic "upgrade_oh_my_zsh_all"
         ;;
     "pyenv")
-        pixi update --manifest-path ${PY_LIBS} --environment default && \
-        pixi install --manifest-path ${PY_LIBS} --environment default
+        pixi update --manifest-path "${PY_LIBS}" --environment default && \
+        pixi install --manifest-path "${PY_LIBS}" --environment default
         ;;
     "pyenv-dryrun")
-        pixi update --manifest-path ${PY_LIBS} --environment default --dry-run
+        pixi update --manifest-path "${PY_LIBS}" --environment default --dry-run
         ;;
     "renv")
         Rscript -e "
@@ -56,29 +56,29 @@ case "$1" in
         tlmgr update --self --all
         ;;
     "fsl")
-        ${FSLDIR}/bin/update_fsl_release
+        "${FSLDIR}/bin/update_fsl_release"
         ;;
     "ants")
-        pixi update --manifest-path $(eval "echo ${INSTALL_ROOT_PREFIX}/ants/pixi.toml") ants && \
-        pixi install --manifest-path $(eval "echo ${INSTALL_ROOT_PREFIX}/ants/pixi.toml")
+        pixi update --manifest-path "${INSTALL_ROOT}/ants/pixi.toml" ants && \
+        pixi install --manifest-path "${INSTALL_ROOT}/ants/pixi.toml"
         ;;
     "tedana")
-        pixi update --manifest-path $(eval "echo ${INSTALL_ROOT_PREFIX}/tedana/pixi.toml") tedana && \
-        pixi install --manifest-path $(eval "echo ${INSTALL_ROOT_PREFIX}/tedana/pixi.toml")
+        pixi update --manifest-path "${INSTALL_ROOT}/tedana/pixi.toml" tedana && \
+        pixi install --manifest-path "${INSTALL_ROOT}/tedana/pixi.toml"
         ;;
     "cubids")
-        pixi update --manifest-path $(eval "echo ${INSTALL_ROOT_PREFIX}/cubids/pixi.toml") cubids deno && \
-        pixi install --manifest-path $(eval "echo ${INSTALL_ROOT_PREFIX}/cubids/pixi.toml")
+        pixi update --manifest-path "${INSTALL_ROOT}/cubids/pixi.toml" cubids deno && \
+        pixi install --manifest-path "${INSTALL_ROOT}/cubids/pixi.toml"
         ;;
     "fsleyes")
-        pixi update --manifest-path $(eval "echo ${INSTALL_ROOT_PREFIX}/fsleyes/pixi.toml") fsleyes && \
-        pixi install --manifest-path $(eval "echo ${INSTALL_ROOT_PREFIX}/fsleyes/pixi.toml")
+        pixi update --manifest-path "${INSTALL_ROOT}/fsleyes/pixi.toml" fsleyes && \
+        pixi install --manifest-path "${INSTALL_ROOT}/fsleyes/pixi.toml"
         ;;
     "convert3d")
         if [ "$OS_TYPE" == "macos" ]; then
             bash "${SCRIPT_ROOT_PREFIX}/scripts/install_convert3d.sh"
         elif [ "$OS_TYPE" == "rhel8" ]; then
-            manifest="$(eval "echo ${INSTALL_ROOT_PREFIX}/convert3d/pixi.toml")"
+            manifest="${INSTALL_ROOT}/convert3d/pixi.toml"
             pixi update --manifest-path "$manifest" convert3d
             pixi install --manifest-path "$manifest"
         fi

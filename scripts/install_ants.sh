@@ -4,23 +4,23 @@ set -e
 # Initialize environment
 source "$(cd "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/utils.sh" && init_setup
 # Set environment variables
-INSTALL_PREFIX="$(eval "echo ${INSTALL_ROOT_PREFIX}/ants")"
+INSTALL_PREFIX="${INSTALL_ROOT}/ants"
 
 
 # Cleanup old installation
-if [ -d ${INSTALL_PREFIX} ]; then echo "Cleanup old ANTs installation..." && rm -rf ${INSTALL_PREFIX}; fi
+if [ -d "${INSTALL_PREFIX}" ]; then echo "Cleanup old ANTs installation..." && rm -rf "${INSTALL_PREFIX}"; fi
 
 # Install
 echo "Installing ants ..."
-pixi init ${INSTALL_PREFIX}
-pixi add --manifest-path ${INSTALL_PREFIX}/pixi.toml "ants>=2.6.2"
-pixi install --manifest-path ${INSTALL_PREFIX}/pixi.toml
+pixi init "${INSTALL_PREFIX}"
+pixi add --manifest-path "${INSTALL_PREFIX}/pixi.toml" "ants>=2.6.2"
+pixi install --manifest-path "${INSTALL_PREFIX}/pixi.toml"
 
 # Symlink binary files
-mkdir -p ${INSTALL_PREFIX}/bin
-FILE_LIST=$(grep -v "_path" $(ls ${INSTALL_PREFIX}/.pixi/envs/default/conda-meta/ants*) | grep -o "bin/.*[A-Z|a-z|0-9]")
+mkdir -p "${INSTALL_PREFIX}/bin"
+FILE_LIST=$(grep -h -v "_path" "${INSTALL_PREFIX}/.pixi/envs/default/conda-meta"/ants* | grep -o "bin/.*[A-Z|a-z|0-9]")
 while IFS='' read -r p; do
-    ln -s ${INSTALL_PREFIX}/.pixi/envs/default/${p} ${INSTALL_PREFIX}/${p}
+    ln -s "${INSTALL_PREFIX}/.pixi/envs/default/${p}" "${INSTALL_PREFIX}/${p}"
 done < <(printf '%s\n' "$FILE_LIST")
 
 # Add following lines into .zshrc

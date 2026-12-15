@@ -4,20 +4,20 @@ set -e
 # Initialize environment
 source "$(cd "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/utils.sh" && init_setup
 # Set environment variables
-INSTALL_PREFIX="$(eval "echo ${INSTALL_ROOT_PREFIX}/afni")"
-R_LIBS="${R_LIBS:-$(eval "echo ${INSTALL_ROOT_PREFIX}/renv")}"
+INSTALL_PREFIX="${INSTALL_ROOT}/afni"
+R_LIBS="${R_LIBS:-${INSTALL_ROOT}/renv}"
 N_CPUS=${N_CPUS:-8}
 if [ "$OS_TYPE" == "macos" ]; then
     PKG_VERSION=macos_13_ARM
-    BUILD_DIR="$(eval "echo ${INSTALL_ROOT_PREFIX}/build_afni")"
+    BUILD_DIR="${INSTALL_ROOT}/build_afni"
 elif [ "$OS_TYPE" == "rhel8" ]; then
     PKG_VERSION=linux_rocky_8
-    SYSTOOLS_DIR=${SYSTOOLS_DIR:-$(eval "echo ${INSTALL_ROOT_PREFIX}/pixi/envs/systools")}
+    SYSTOOLS_DIR=${SYSTOOLS_DIR:-${INSTALL_ROOT}/pixi/envs/systools}
 fi
 export PATH="${INSTALL_PREFIX}:${PATH}"
 
 # Cleanup old installation
-if [ -d ${INSTALL_PREFIX} ]; then echo "Cleanup old AFNI installation..." && rm -rf ${INSTALL_PREFIX}; fi
+if [ -d "${INSTALL_PREFIX}" ]; then echo "Cleanup old AFNI installation..." && rm -rf "${INSTALL_PREFIX}"; fi
 if [ -d ~/.afni/help ]; then echo "Cleanup old AFNI help files ..." && rm -rf ~/.afni/help; fi
 if [ -f ~/.afnirc ]; then echo "Cleanup old AFNI rc files ..." && rm ~/.afnirc; fi
 if [ -f ~/.sumarc ]; then echo "Cleanup old SUMA rc files ..." && rm ~/.sumarc; fi
@@ -74,18 +74,18 @@ fi
 if [ -d "${BUILD_DIR}" ]; then echo "Cleanup old AFNI build directory..." && rm -rf "${BUILD_DIR}"; fi
 echo "Installing AFNI from source code (building for apple aarch64)..."
 curl -s https://afni.nimh.nih.gov/pub/dist/bin/misc/@update.afni.binaries | \
-    tcsh -s - -no_recur -package anyos_text_atlas -bindir ${INSTALL_PREFIX}
+    tcsh -s - -no_recur -package anyos_text_atlas -bindir "${INSTALL_PREFIX}"
 # specify -cc_path until current homebrew gcc-15 is working
-build_afni.py -abin ${INSTALL_PREFIX} -build_root ${BUILD_DIR} -package ${PKG_VERSION} -do_backup no -cc_path /usr/bin/gcc
+build_afni.py -abin "${INSTALL_PREFIX}" -build_root "${BUILD_DIR}" -package ${PKG_VERSION} -do_backup no -cc_path /usr/bin/gcc
 # post installation setup
-cp ${INSTALL_PREFIX}/AFNI.afnirc ${HOME}/.afnirc
+cp "${INSTALL_PREFIX}/AFNI.afnirc" "${HOME}/.afnirc"
 suma -update_env
 apsearch -update_all_afni_help
 afni_system_check.py -check_all
 
 # Cleanup
 if [ -f .R.Rout ]; then rm .R.Rout; fi
-rm -rf ${BUILD_DIR}
+rm -rf "${BUILD_DIR}"
 
 # Add following lines into .zshrc
 echo "
@@ -109,7 +109,7 @@ deps_pkgs=(
     "openmotif" "gsl" "netpbm" "libjpeg-turbo" "libpng" "libglu" "xorg-libxpm" \
     "xorg-libxi" "glib2-conda-x86_64" "mesa-libglw-devel-cos7-x86_64" "xorg-x11-server-xvfb-conda-x86_64" "libxfont2"
 )
-installed_pkgs=$(yq ".envs.${SYSTOOLS_ENV}.dependencies | keys | .[]" ${PIXI_HOME}/manifests/pixi-global.toml)
+installed_pkgs=$(yq ".envs.${SYSTOOLS_ENV}.dependencies | keys | .[]" "${PIXI_HOME}/manifests/pixi-global.toml")
 missing_pkgs=()
 for p in "${deps_pkgs[@]}"; do
     if ! echo "${installed_pkgs}" | grep -q "^${p}$"; then
@@ -122,34 +122,34 @@ if [ ${#missing_pkgs[@]} -ne 0 ]; then
     pixi clean cache -y
 fi
 # install openssl 1.0.2 for Xvfb
-mkdir -p ${INSTALL_PREFIX}/deps/openssl_build
+mkdir -p "${INSTALL_PREFIX}/deps/openssl_build"
 wget -O - https://github.com/openssl/openssl/releases/download/OpenSSL_1_0_2u/openssl-1.0.2u.tar.gz \
     | tar -xz --strip-components=1 -C "${INSTALL_PREFIX}/deps/openssl_build"
-OLD_DIR=$(pwd) && cd ${INSTALL_PREFIX}/deps/openssl_build
-./config --prefix=${INSTALL_PREFIX}/deps/OpenSSL_1_0_2u \
-    --openssldir=${INSTALL_PREFIX}/deps/OpenSSL_1_0_2u shared zlib-dynamic > /dev/null
+OLD_DIR=$(pwd) && cd "${INSTALL_PREFIX}/deps/openssl_build"
+./config --prefix="${INSTALL_PREFIX}/deps/OpenSSL_1_0_2u" \
+    --openssldir="${INSTALL_PREFIX}/deps/OpenSSL_1_0_2u" shared zlib-dynamic > /dev/null
 make -s -j 4 > /dev/null && make -s install > /dev/null
-cd ${OLD_DIR}
-rm -rf ${INSTALL_PREFIX}/deps/openssl_build
+cd "${OLD_DIR}"
+rm -rf "${INSTALL_PREFIX}/deps/openssl_build"
 # symlink OpenSSL libraries for LD_LIBRARY_PATH
-mkdir -p ${INSTALL_PREFIX}/deps/lib
-ln -s ${INSTALL_PREFIX}/deps/OpenSSL_1_0_2u/lib/libcrypto.so.1.0.0 ${INSTALL_PREFIX}/deps/lib/libcrypto.so.10
-ln -s ${INSTALL_PREFIX}/deps/OpenSSL_1_0_2u/lib/libssl.so.1.0.0 ${INSTALL_PREFIX}/deps/lib/libssl.so.10
+mkdir -p "${INSTALL_PREFIX}/deps/lib"
+ln -s "${INSTALL_PREFIX}/deps/OpenSSL_1_0_2u/lib/libcrypto.so.1.0.0" "${INSTALL_PREFIX}/deps/lib/libcrypto.so.10"
+ln -s "${INSTALL_PREFIX}/deps/OpenSSL_1_0_2u/lib/libssl.so.1.0.0" "${INSTALL_PREFIX}/deps/lib/libssl.so.10"
 # symlink libGLw from the systools sysroot
-ln -s ${SYSTOOLS_DIR}/x86_64-conda-linux-gnu/sysroot/usr/lib64/libGLw.so.1 ${INSTALL_PREFIX}/deps/lib/libGLw.so.1
+ln -s "${SYSTOOLS_DIR}/x86_64-conda-linux-gnu/sysroot/usr/lib64/libGLw.so.1" "${INSTALL_PREFIX}/deps/lib/libGLw.so.1"
 export LD_LIBRARY_PATH="${LD_LIBRARY_PATH}:${INSTALL_PREFIX}/deps/lib"
 # symlink Xvfb binary
-mkdir -p ${INSTALL_PREFIX}/deps/bin
-ln -s ${SYSTOOLS_DIR}/x86_64-conda-linux-gnu/sysroot/usr/bin/Xvfb ${INSTALL_PREFIX}/deps/bin/Xvfb
-ln -s ${SYSTOOLS_DIR}/x86_64-conda-linux-gnu/sysroot/usr/bin/xvfb-run ${INSTALL_PREFIX}/deps/bin/xvfb-run
+mkdir -p "${INSTALL_PREFIX}/deps/bin"
+ln -s "${SYSTOOLS_DIR}/x86_64-conda-linux-gnu/sysroot/usr/bin/Xvfb" "${INSTALL_PREFIX}/deps/bin/Xvfb"
+ln -s "${SYSTOOLS_DIR}/x86_64-conda-linux-gnu/sysroot/usr/bin/xvfb-run" "${INSTALL_PREFIX}/deps/bin/xvfb-run"
 export PATH="${PATH}:${INSTALL_PREFIX}/deps/bin"
 
 # Install AFNI
 echo "Installing AFNI from offical binary package..."
 curl -s https://afni.nimh.nih.gov/pub/dist/bin/misc/@update.afni.binaries | \
-    tcsh -s - -no_recur -package ${PKG_VERSION} -bindir ${INSTALL_PREFIX}
+    tcsh -s - -no_recur -package ${PKG_VERSION} -bindir "${INSTALL_PREFIX}"
 # post installation setup
-cp ${INSTALL_PREFIX}/AFNI.afnirc ${HOME}/.afnirc
+cp "${INSTALL_PREFIX}/AFNI.afnirc" "${HOME}/.afnirc"
 suma -update_env
 apsearch -update_all_afni_help
 afni_system_check.py -check_all

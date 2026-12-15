@@ -4,11 +4,11 @@ set -e
 # Initialize environment
 source "$(cd "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/utils.sh" && init_setup
 # Set environment variables
-INSTALL_PREFIX="$(eval "echo ${INSTALL_ROOT_PREFIX}/fastsurfer")"
+INSTALL_PREFIX="${INSTALL_ROOT}/fastsurfer"
 FASTSURFER_VERSION=${FASTSURFER_VERSION:-cu132-v2.6.1}
 # apptainer
 export APPTAINER_TMPDIR="/tmp"
-export APPTAINER_CACHEDIR="$(eval "echo ${INSTALL_ROOT_PREFIX}/apptainer")"
+export APPTAINER_CACHEDIR="${INSTALL_ROOT}/apptainer"
 # clear enviroment variables that may interference build process
 export SINGULARITY_BIND=
 export APPTAINER_BIND=
@@ -23,8 +23,8 @@ fi
 command -v apptainer &> /dev/null || { echo "Error: Apptainer is not installed or not included in the PATH." >&2; exit 1; }
 
 # Cleanup old images
-OLD_IMG=($(ls ${INSTALL_PREFIX}/fastsurfer_*.sif 2>/dev/null || true))
-if [ ${#OLD_IMG[@]} -gt 0 ]; then
+OLD_IMG=("${INSTALL_PREFIX}"/fastsurfer_*.sif)
+if [ -f "${OLD_IMG[0]}" ]; then
     echo "Found the following old images in ${INSTALL_PREFIX}:"
     # List the files with indices
     for i in "${!OLD_IMG[@]}"; do
@@ -68,9 +68,9 @@ if [ ${#OLD_IMG[@]} -gt 0 ]; then
 fi
 
 # Build image
-mkdir -p ${INSTALL_PREFIX}
+mkdir -p "${INSTALL_PREFIX}"
 IMG_PREFIX="${INSTALL_PREFIX}/fastsurfer_$(echo ${FASTSURFER_VERSION} | sed 's/-/_/g').sif"
-apptainer build ${IMG_PREFIX} docker://deepmi/fastsurfer:${FASTSURFER_VERSION}
+apptainer build "${IMG_PREFIX}" docker://deepmi/fastsurfer:${FASTSURFER_VERSION}
 
 # Cleanup
 apptainer cache clean -f

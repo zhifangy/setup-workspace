@@ -93,11 +93,11 @@ alias preview=\"fzf --preview 'bat --color=always --style=numbers --line-range=:
 
 elif [ "$OS_TYPE" == "rhel8" ]; then
 # Set environment variables
-export PIXI_HOME="$(eval "echo ${INSTALL_ROOT_PREFIX}/pixi")"
+export PIXI_HOME="${INSTALL_ROOT}/pixi"
 export \
     PIXI_CACHE_DIR="${PIXI_HOME}/cache" \
     PIXI_NO_PATH_UPDATE=1
-SYSTOOLS_DIR="$(eval "echo ${INSTALL_ROOT_PREFIX}/pixi/envs/systools")"
+SYSTOOLS_DIR="${INSTALL_ROOT}/pixi/envs/systools"
 
 # Install Pixi
 if [ -x "${PIXI_HOME}/bin/pixi" ]; then
