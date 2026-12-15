@@ -10,7 +10,7 @@ if [ "$OS_TYPE" == "macos" ]; then
 elif [ "$OS_TYPE" == "rhel8" ]; then
     TEXLIVE_VERSION=x86_64-linux
 fi
-export PATH=${INSTALL_PREFIX}/bin/universal-darwin:${PATH}
+export PATH=${INSTALL_PREFIX}/bin/${TEXLIVE_VERSION}:${PATH}
 
 # Cleanup old installation
 if [ -d ${INSTALL_PREFIX} ]; then echo "Cleanup old Texlive installation..." && rm -rf ${INSTALL_PREFIX}; fi
