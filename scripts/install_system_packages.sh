@@ -13,12 +13,12 @@ if [ -x "/opt/homebrew/bin/brew" ]; then
     if ! echo "$PATH" | grep -q "/opt/homebrew/bin"; then
         echo "However, /opt/homebrew/bin is not in the \$PATH."
         echo "Temporarily adding it to \$PATH. Please modify the shell profile file to make it persistent."
-        PATH="/opt/homebrew/bin:${PATH}"
     fi
 else
     echo "Homebrew is not installed. Installing Homebrew ..."
     /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 fi
+eval "$(/opt/homebrew/bin/brew shellenv)"
 
 # Install yq for YAML parsing and macFUSE before rclone-mac and sshfs-mac
 brew list --formula yq &> /dev/null || brew install yq
