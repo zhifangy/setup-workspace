@@ -27,3 +27,6 @@ Icon?
 *.iml
 *.orig
 *.rej
+
+# Local configuration and personal package lists
+/private/
