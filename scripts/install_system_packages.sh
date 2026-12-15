@@ -12,7 +12,7 @@ if [ -x "/opt/homebrew/bin/brew" ]; then
     # check if /opt/homebrew/bin is in the PATH
     if ! echo "$PATH" | grep -q "/opt/homebrew/bin"; then
         echo "However, /opt/homebrew/bin is not in the \$PATH."
-        echo "Temporarily adding it to \$PATH. Please modify the shell profile file to make it persistent."
+        echo "Loading it for this script with 'brew shellenv'. Add the Homebrew lines printed at the end to .zshrc to make it persistent."
     fi
 else
     echo "Homebrew is not installed. Installing Homebrew ..."
