@@ -20,16 +20,19 @@ mkdir -p "${INSTALL_PREFIX}"
 wget -q https://mirror.ctan.org/systems/texlive/tlnet/install-tl-unx.tar.gz -P "${INSTALL_PREFIX}"
 zcat < "${INSTALL_PREFIX}/install-tl-unx.tar.gz" | tar xf - -C "${INSTALL_PREFIX}"
 perl "${INSTALL_PREFIX}"/install-tl-*/install-tl -no-interaction -no-continue \
-    --scheme=scheme-bookpub \
+    --scheme=scheme-small \
     -texdir="${INSTALL_PREFIX}" \
     -texuserdir="${INSTALL_PREFIX}/texmf-user"
+# install-tl falls back to scheme-minimal if the scheme does not exist
+if [ ! -x "${INSTALL_PREFIX}/bin/${TEXLIVE_VERSION}/pdflatex" ]; then
+    echo "ERROR: pdflatex not found after installation. Check the TeX Live scheme."
+    exit 1
+fi
+# Install additional packages for R documentation build
+tlmgr install inconsolata
+
 # Use the CTAN redirector instead of the mirror install-tl picked
 tlmgr option repository https://mirror.ctan.org/systems/texlive/tlnet
-
-# Install additional packages
-tlmgr install xetex
-# for R documentation build)
-tlmgr install inconsolata fancyvrb
 
 # Cleanup
 rm -r "${INSTALL_PREFIX}"/install-tl-*
