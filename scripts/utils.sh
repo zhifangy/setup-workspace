@@ -37,6 +37,10 @@ resolve_install_root() {
     fi
     while [[ "$path" =~ $var_pattern ]]; do
         name=${BASH_REMATCH[1]:-${BASH_REMATCH[2]}}
+        if [ -z "${!name}" ]; then
+            >&2 echo "ERROR: \$${name} in '$1' is not set or is empty. Export it or use another path."
+            return 1
+        fi
         result+="${path%%"${BASH_REMATCH[0]}"*}${!name}"
         path=${path#*"${BASH_REMATCH[0]}"}
     done
@@ -51,7 +55,7 @@ get_install_root_prefix() {
         export INSTALL_ROOT_PREFIX='${HOME}/Softwares'
     fi
     # Keep the original prefix for generated shell configuration.
-    INSTALL_ROOT=$(resolve_install_root "$INSTALL_ROOT_PREFIX")
+    INSTALL_ROOT=$(resolve_install_root "$INSTALL_ROOT_PREFIX") || exit 1
 
 }
 
