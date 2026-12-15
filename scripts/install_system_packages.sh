@@ -48,16 +48,16 @@ brew cleanup
 echo "
 Add following line to .zshrc
 
+# Homebrew
+eval \"\$(/opt/homebrew/bin/brew shellenv)\"
+FPATH=\"\$(brew --prefix)/share/zsh/site-functions:\${FPATH}\"
+
 # Load the Zsh completion system
 autoload -Uz compinit
 compinit
 # Load Zsh's Bash compatibility layer (for bash-style scripts)
 autoload -Uz bashcompinit
 bashcompinit
-
-# Homebrew
-eval \"\$(/opt/homebrew/bin/brew shellenv)\"
-FPATH=\"\$(brew --prefix)/share/zsh/site-functions:\${FPATH}\"
 
 # Pixi
 export PIXI_HOME=\"${INSTALL_ROOT_PREFIX}/pixi\"
@@ -74,6 +74,9 @@ export BAT_THEME=\"Dracula\"
 # fzf
 # set up fzf key bindings and fuzzy completion
 source <(fzf --zsh)
+
+# Direnv
+eval \"\$(direnv hook zsh)\"
 
 # Alias
 alias rclone=\"rclone-mac\"
