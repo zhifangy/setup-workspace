@@ -24,7 +24,6 @@ dependencies:
   - fzf
   - htop
   - lsd
-  - starship
   - tree
   - vim
   - yq
