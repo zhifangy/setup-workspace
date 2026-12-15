@@ -19,7 +19,6 @@ if [ "$OS_TYPE" == "macos" ]; then
     exit 1
 fi
 # Check apptainer
-# Check Micromamba installation
 command -v apptainer &> /dev/null || { echo "Error: Apptainer is not installed or not included in the PATH." >&2; exit 1; }
 
 # Cleanup old images
