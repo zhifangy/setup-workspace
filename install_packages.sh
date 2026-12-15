@@ -39,7 +39,6 @@ case "$1" in
         bash ${SCRIPT_ROOT_PREFIX}/scripts/install_fsl.sh
         ;;
     "other")
-        bash ${SCRIPT_ROOT_PREFIX}/scripts/install_dcm2niix.sh
         bash ${SCRIPT_ROOT_PREFIX}/scripts/install_ants.sh
         bash ${SCRIPT_ROOT_PREFIX}/scripts/install_fsleyes.sh
         bash ${SCRIPT_ROOT_PREFIX}/scripts/install_tedana.sh
@@ -49,9 +48,6 @@ case "$1" in
         bash ${SCRIPT_ROOT_PREFIX}/scripts/install_itksnap.sh
         bash ${SCRIPT_ROOT_PREFIX}/scripts/install_workbench.sh
         bash ${SCRIPT_ROOT_PREFIX}/scripts/install_convert3d.sh
-        ;;
-    "dcm2niix")
-        bash ${SCRIPT_ROOT_PREFIX}/scripts/install_dcm2niix.sh
         ;;
     "ants")
         bash ${SCRIPT_ROOT_PREFIX}/scripts/install_ants.sh
