@@ -36,8 +36,9 @@ fi
 echo "
 Modify .zshrc:
 
-- Move the 'source $ZSH/oh-my-zsh.sh' command to the end of the .zshrc. If a program has completion files,
-    those can be added to the \$FPATH, instead of running compinit multiple times.
+- Move the 'source $ZSH/oh-my-zsh.sh' command after the environment setup, so Oh My Zsh runs compinit once.
+    If a program has completion files, add them to the \$FPATH before it instead of running compinit again.
+    Put commands that need compinit (e.g., pixi completion) after it.
 - Themes
     ZSH_THEME=\"powerlevel10k/powerlevel10k\"
     # Run 'p10k configure' after restart the shell

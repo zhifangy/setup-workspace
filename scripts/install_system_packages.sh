@@ -47,30 +47,29 @@ brew cleanup
 
 # Add following lines into .zshrc
 echo "
-Add following line to .zshrc
+Add following lines to .zshrc before sourcing Oh My Zsh:
 
 # Homebrew
 eval \"\$(/opt/homebrew/bin/brew shellenv)\"
+# Completion functions from Homebrew (Oh My Zsh runs compinit)
 FPATH=\"\$(brew --prefix)/share/zsh/site-functions:\${FPATH}\"
-
-# Load the Zsh completion system
-autoload -Uz compinit
-compinit
-# Load Zsh's Bash compatibility layer (for bash-style scripts)
-autoload -Uz bashcompinit
-bashcompinit
 
 # Pixi
 export PIXI_HOME=\"${INSTALL_ROOT_PREFIX}/pixi\"
 export PIXI_CACHE_DIR=\"\${PIXI_HOME}/cache\"
 export PATH=\"\${PIXI_HOME}/bin:\${PATH}\"
-eval \"\$(pixi completion --shell zsh)\"
-
-# Starship
-eval \"\$(starship init zsh)\"
 
 # bat
 export BAT_THEME=\"Dracula\"
+
+Add following lines to .zshrc after sourcing Oh My Zsh:
+
+# Load Zsh's Bash compatibility layer (for bash-style completion scripts)
+autoload -Uz bashcompinit
+bashcompinit
+
+# Pixi completion
+eval \"\$(pixi completion --shell zsh)\"
 
 # fzf
 # set up fzf key bindings and fuzzy completion
@@ -134,32 +133,42 @@ cp "${SCRIPT_ROOT_PREFIX}/scripts/activate_systools.sh" \
 
 # Add following lines into .zshrc
 echo "
-Add following line to .zshrc
-
-# Load the Zsh completion system
-autoload -Uz compinit
-compinit
-# Load Zsh's Bash compatibility layer (for bash-style scripts)
-autoload -Uz bashcompinit
-bashcompinit
+Add following lines to .zshrc before sourcing Oh My Zsh:
 
 # Pixi
 export PIXI_HOME=\"${INSTALL_ROOT_PREFIX}/pixi\"
 export PIXI_CACHE_DIR=\"\${PIXI_HOME}/cache\"
 export PATH=\"\${PIXI_HOME}/bin:\${PATH}\"
-eval \"\$(pixi completion --shell zsh)\"
 
 # Systools
 export SYSTOOLS_ENV=\"systools\"
 export SYSTOOLS_DIR=\"${INSTALL_ROOT_PREFIX}/pixi/envs/\${SYSTOOLS_ENV}\"
+source \"\${SYSTOOLS_DIR}/activate_systools.sh\"
+# Quarto's activation script sets a build-machine path. Point it to the installed Deno DOM plugin.
+export QUARTO_DENO_DOM=\"\${DENO_DOM_PLUGIN}\"
 
 # Compiler configuration
-source \"\${SYSTOOLS_DIR}/activate_systools.sh\"
 export LD_LIBRARY_PATH=\"\${SYSTOOLS_DIR}/lib\${LD_LIBRARY_PATH:+:\${LD_LIBRARY_PATH}}\"
 export PKG_CONFIG_PATH=\"\${SYSTOOLS_DIR}/lib/pkgconfig\${PKG_CONFIG_PATH:+:\${PKG_CONFIG_PATH}}\"
+export CC=\"\${SYSTOOLS_DIR}/bin/gcc\"
+export CXX=\"\${SYSTOOLS_DIR}/bin/g++\"
+export FC=\"\${SYSTOOLS_DIR}/bin/gfortran\"
 
 # bat
 export BAT_THEME=\"Dracula\"
+
+# Completion functions from systools (Oh My Zsh runs compinit)
+typeset -U fpath
+fpath=(\"\${SYSTOOLS_DIR}/share/zsh/site-functions\" \"\${SYSTOOLS_DIR}/share/zsh/\${ZSH_VERSION}/functions\" \"\${fpath[@]}\")
+
+Add following lines to .zshrc after sourcing Oh My Zsh:
+
+# Load Zsh's Bash compatibility layer (for bash-style completion scripts)
+autoload -Uz bashcompinit
+bashcompinit
+
+# Pixi completion
+eval \"\$(pixi completion --shell zsh)\"
 
 # fzf
 # set up fzf key bindings and fuzzy completion
