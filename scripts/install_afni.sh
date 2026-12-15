@@ -39,35 +39,22 @@ pak::cache_clean()
 if [ "$OS_TYPE" == "macos" ]; then
 # Install system dependencies via homebrew
 # see https://github.com/afni/afni/blob/master/src/other_builds/OS_notes.macos_12_ARM_a_admin_pt1.zsh
-deps_formula=(
+dependencies=(
     "libpng" "jpeg" "expat" "freetype" "fontconfig" "openmotif" "libomp" "gsl" "glib" "pkgconf" \
-    "gcc" "libiconv" "autoconf" "libxt" "mesa" "mesa-glu" "libxpm"
+    "gcc" "libiconv" "autoconf" "libxt" "mesa" "mesa-glu" "libxpm" "xquartz"
 )
-deps_cask=("xquartz")
-# get installed packages
-installed_formulas=$(brew list --formula --full-name)
-installed_casks=$(brew list --cask --full-name)
-# find the missing packages
-missing_formulas=()
-missing_casks=()
-for p in "${deps_formula[@]}"; do
-    if ! echo "${installed_formulas}" | grep -q "^${p}\(@.*\)*$"; then
-        missing_formulas[${#missing_formulas[@]}]="${p}"
+installed_packages=$(brew list --full-name -1)
+
+missing_packages=()
+for p in "${dependencies[@]}"; do
+    if ! grep -Eq "^${p}(@.*)?$" <<< "$installed_packages"; then
+        missing_packages+=("$p")
     fi
 done
-for p in "${deps_cask[@]}"; do
-    if ! echo "${installed_casks}" | grep -q "^${p}\(@.*\)*$"; then
-        missing_casks[${#missing_casks[@]}]="${p}"
-    fi
-done
-# install missing packages if any
-if [ "${#missing_formulas[@]}" -gt 0 ]; then
-    echo "Installing missing dependencies: ${missing_formulas[*]} ..."
-    brew install "${missing_formulas[@]}"
-fi
-if [ "${#missing_casks[@]}" -gt 0 ]; then
-    echo "Installing missing dependencies: ${missing_casks[*]} ..."
-    brew install --cask "${missing_casks[@]}"
+
+if [ "${#missing_packages[@]}" -gt 0 ]; then
+    echo "Installing missing dependencies: ${missing_packages[*]} ..."
+    brew install "${missing_packages[@]}"
 fi
 
 # Install AFNI
