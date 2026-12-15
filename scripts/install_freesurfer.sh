@@ -62,6 +62,12 @@ else
     base64 --decode <<<  emhpZmFuZy55ZS5mZ2htQGdtYWlsLmNvbQozMDgyNwogKkNBanR5YkNZNDByTQogRlM5dmVNeDhnbnVxUQo= > "${INSTALL_PREFIX}/license.txt"
 fi
 
+# Locate the MNI Perl library (FreeSurferEnv.sh checks share/perl5 first)
+MNI_PERL5LIB_DIR="mni/share/perl5"
+if [ ! -d "${INSTALL_PREFIX}/${MNI_PERL5LIB_DIR}" ] && [ -d "${INSTALL_PREFIX}/mni/Library/Perl/Updates/5.12.3" ]; then
+    MNI_PERL5LIB_DIR="mni/Library/Perl/Updates/5.12.3"
+fi
+
 # Add following lines into .zshrc
 echo "
 Add following line to .zshrc
@@ -83,8 +89,8 @@ export \\
     LOCAL_DIR=\${FREESURFER_HOME}/local \\
     FSF_OUTPUT_FORMAT=nii.gz \\
     FMRI_ANALYSIS_DIR=\${FREESURFER_HOME}/fsfast \\
-    MNI_PERL5LIB=\${FREESURFER_HOME}/mni/Library/Perl/Updates/5.12.3 \\
-    PERL5LIB=\${FREESURFER_HOME}/mni/Library/Perl/Updates/5.12.3 \\
+    MNI_PERL5LIB=\${FREESURFER_HOME}/${MNI_PERL5LIB_DIR} \\
+    PERL5LIB=\${FREESURFER_HOME}/${MNI_PERL5LIB_DIR} \\
     FSL_BIN=\${FSLDIR}/share/fsl/bin \\
     FREESURFER=\${FREESURFER_HOME} \\
     FIX_VERTEX_AREA= \\
