@@ -3,93 +3,120 @@ channels:
   - conda-forge
   - HCC
 dependencies:
-  # Compilation tools
-  - compilers
-  - clangdev
-  - llvmdev
-  - glib
+  # Compilers and build tools
   - autoconf
   - automake
-  - make
+  - clangdev
   - cmake
-  # Utilities
-  - zsh
-  - wget
-  - curl
-  - rclone
-  - vim
-  - git
-  - htop
-  - btop
-  - tree
-  - pandoc
-  - quarto
-  - fzf
-  - bat
-  - go-yq
-  - lsdeluxe
-  - difftastic
-  - direnv
+  - compilers
+  - llvmdev
+  - make
+  - patchelf
+  - swig
+  - valgrind
+
+  # Language runtimes and development tools
+  - libv8
+  - nodejs
+  - openjdk
   - ruff
+  - tk
   - ty
   - uv
-  - awscli
+
+  # Shell and command-line utilities
+  - bat
+  - btop
+  - direnv
+  - fzf
+  - go-yq
+  - htop
+  - lsdeluxe
+  - tree
   - turm
-  # Libraries and tools
-  - readline
-  - zlib
-  - bzip2
-  - lz4-c
-  - zstd
-  - brotli
-  - openjdk
-  - libssh2
+  - vim
+  - zsh
+
+  # Version control and diffs
+  - difftastic
+  - git
   - libgit2
+
+  # Networking and cloud tools
+  - awscli
+  - curl
+  - libssh2
+  - wget
+
+  # Remote filesystems
+  - rclone
+
+  # Documentation and publishing
+  - pandoc
+  - quarto
+  - texinfo
+
+  # Media tools
+  - imagemagick
+  - netpbm
+
+  # Archives and compression
+  - brotli
+  - bzip2
   - libdeflate
-  - llvm-openmp
-  - openmpi
-  - openblas
+  - lz4-c
+  - tar
+  - zlib
+  - zstd
+
+  # System libraries
+  - glib
+  - readline
   - zeromq
-  - nodejs
-  - swig
-  - libv8
+
+  # Text processing and XML
+  - icu>=72
+  - libxml2
+
+  # Scientific computing and parallelism
+  - glpk
+  - gsl
+  - llvm-openmp
+  - openblas
+  - openmpi
+
+  # Data storage and databases
   - hdf5
   - mariadb-connector-c
   - postgresql
-  - gsl
-  - icu>=72
+
+  # Graphics, images, and fonts
+  - cairo
+  - libglu
   - libjpeg-turbo
   - libpng
   - libtiff
-  - imagemagick
-  - netpbm
-  - cairo
-  - tk
-  - texinfo
-  - patchelf
-  - valgrind
-  - glpk
-  # X11, mesa
-  - xorg-libx11
-  - xorg-libxft
-  - xorg-libxpm
-  - xorg-libxmu
-  - xorg-libxext
-  - xorg-libxrender
-  - xorg-libxt
-  - xorg-libxi
-  - xorg-libice
-  - xorg-libsm
-  - xorg-x11-server-xvfb-conda-x86_64
+  - mscorefonts
+  - open-fonts
+
+  # X11, Motif, and virtual display
+  - glib2-conda-x86_64
   - libxfont2
   - mesa-libglw-devel-cos7-x86_64
-  - libglu
-  - xcb-util-cursor
-  - glib2-conda-x86_64
   - openmotif
-  # fonts
-  - open-fonts
-  - mscorefonts
+  - xcb-util-cursor
+  - xorg-libice
+  - xorg-libsm
+  - xorg-libx11
+  - xorg-libxext
+  - xorg-libxft
+  - xorg-libxi
+  - xorg-libxmu
+  - xorg-libxpm
+  - xorg-libxrender
+  - xorg-libxt
+  - xorg-x11-server-xvfb-conda-x86_64
+
   # Apache Arrow (R arrow source build)
   - aws-sdk-cpp
   - libthrift
