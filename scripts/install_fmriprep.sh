@@ -5,7 +5,7 @@ set -e
 source "$(cd "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/utils.sh" && init_setup
 # Set environment variables
 INSTALL_PREFIX="${INSTALL_ROOT}/fmriprep"
-FMRIPREP_VERSION=${FMRIPREP_VERSION:-25.2.8}
+FMRIPREP_VERSION=${FMRIPREP_VERSION:-26.0.0}
 # apptainer
 export APPTAINER_TMPDIR="/tmp"
 export APPTAINER_CACHEDIR="${INSTALL_ROOT}/apptainer"
