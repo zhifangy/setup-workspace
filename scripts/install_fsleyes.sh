@@ -6,6 +6,8 @@ source "$(cd "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/utils.sh" && init_setup
 # Set environment variables
 INSTALL_PREFIX="${INSTALL_ROOT}/fsleyes"
 
+# Check Pixi installation
+command -v pixi &> /dev/null || { echo "Error: Pixi is not installed or not included in the PATH." >&2; exit 1; }
 
 # Cleanup old installation
 if [ -d "${INSTALL_PREFIX}" ]; then echo "Cleanup old FSLeyes installation..." && rm -rf "${INSTALL_PREFIX}"; fi

@@ -35,6 +35,9 @@ export PATH=\"${INSTALL_ROOT_PREFIX}/convert3d/Convert3DGUI.app/Contents/bin:\${
 
 
 elif [ "$OS_TYPE" == "rhel8" ]; then
+# Check Pixi installation
+command -v pixi &> /dev/null || { echo "Error: Pixi is not installed or not included in the PATH." >&2; exit 1; }
+
 # Cleanup old installation
 if [ -d "${INSTALL_PREFIX}" ]; then echo "Cleanup old Convert3D installation..." && rm -rf "${INSTALL_PREFIX}"; fi
 
