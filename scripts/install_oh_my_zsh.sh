@@ -36,7 +36,7 @@ fi
 echo "
 Modify .zshrc:
 
-- Move the 'source $ZSH/oh-my-zsh.sh' command after the environment setup, so Oh My Zsh runs compinit once.
+- Move the 'source \$ZSH/oh-my-zsh.sh' command after the environment setup, so Oh My Zsh runs compinit once.
     If a program has completion files, add them to the \$FPATH before it instead of running compinit again.
     Put commands that need compinit (e.g., pixi completion) after it.
 - Themes
