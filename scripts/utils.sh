@@ -1,11 +1,12 @@
-#!/bin/sh
+#!/bin/bash
 set -e
 
 get_os_type() {
 
     # Determine the operating system and architecture
-    local OS_NAME=$(uname -s)
-    local ARCH_NAME=$(uname -m)
+    local OS_NAME ARCH_NAME
+    OS_NAME=$(uname -s)
+    ARCH_NAME=$(uname -m)
 
     OS_TYPE=""
     # Check for ARM-based macOS
@@ -62,7 +63,9 @@ get_install_root_prefix() {
 get_script_root_prefix() {
 
     # root directory of workspace setup scripts
-    export SCRIPT_ROOT_PREFIX=$(dirname -- "$(dirname -- "$(realpath -- "${BASH_SOURCE[0]}")")")
+    SCRIPT_ROOT_PREFIX=$(realpath -- "${BASH_SOURCE[0]}")
+    SCRIPT_ROOT_PREFIX=$(dirname -- "$(dirname -- "$SCRIPT_ROOT_PREFIX")")
+    export SCRIPT_ROOT_PREFIX
 
 }
 
