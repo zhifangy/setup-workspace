@@ -41,30 +41,34 @@ if [ "${#missing_packages[@]}" -gt 0 ]; then
     brew install "${missing_packages[@]}"
 fi
 
+# Homebrew locations
+BREW_PREFIX=$(brew --prefix)
+BREW_GCC_PREFIX=$(brew --prefix gcc)
+BREW_OPENBLAS_PREFIX=$(brew --prefix openblas)
 # R compilation configuration
 CONFIGURE_OPTIONS="\
     --enable-R-shlib \
     --enable-memory-profiling \
-    --with-blas=\"-L$(brew --prefix openblas)/lib -lopenblas\" \
+    --with-blas=\"-L${BREW_OPENBLAS_PREFIX}/lib -lopenblas\" \
     --with-lapack \
     --with-aqua \
     --with-x \
-    --with-tcltk=$(brew --prefix)/lib \
-    --with-tcl-config=$(brew --prefix)/lib/tclConfig.sh \
-    --with-tk-config=$(brew --prefix)/lib/tkConfig.sh \
+    --with-tcltk=${BREW_PREFIX}/lib \
+    --with-tcl-config=${BREW_PREFIX}/lib/tclConfig.sh \
+    --with-tk-config=${BREW_PREFIX}/lib/tkConfig.sh \
     --with-cairo \
     --enable-java"
 # R compilation environment variable
 export \
     R_BATCHSAVE="--no-save --no-restore" \
-    JAVA_HOME=$(brew --prefix)/opt/openjdk \
+    JAVA_HOME=${BREW_PREFIX}/opt/openjdk \
     CC=clang \
     OBJC=clang \
     CXX=clang++ \
-    FC="$(brew --prefix gcc)/bin/gfortran" \
-    CFLAGS="-g -O2 -march=native -mtune=native -falign-functions=8 -I$(brew --prefix)/include" \
-    CPPFLAGS="-I$(brew --prefix)/include ${CPPFLAGS}" \
-    LDFLAGS="-L$(brew --prefix)/lib ${LDFLAGS}" \
+    FC="${BREW_GCC_PREFIX}/bin/gfortran" \
+    CFLAGS="-g -O2 -march=native -mtune=native -falign-functions=8 -I${BREW_PREFIX}/include" \
+    CPPFLAGS="-I${BREW_PREFIX}/include ${CPPFLAGS}" \
+    LDFLAGS="-L${BREW_PREFIX}/lib ${LDFLAGS}" \
     FFLAGS="-g -O2 -mmacosx-version-min=11.0" \
     FCFLAGS="-g -O2 -mmacosx-version-min=11.0" \
     PKG_CONFIG_PATH=${R_ROOT_PREFIX}/lib/pkgconfig:/usr/lib/pkgconfig
@@ -123,15 +127,15 @@ make install
 # Post installation configuration
 if [ "$OS_TYPE" == "macos" ]; then
 # replace gcc to version independent path in Makeconf file
-sed -i '' "s|$(brew --cellar gcc)/$(ls -1 "$(brew --cellar gcc)")|$(brew --prefix gcc)|g" "${R_ROOT_PREFIX}/lib/R/etc/Makeconf"
+sed -i '' "s|$(brew --cellar gcc)/$(ls -1 "$(brew --cellar gcc)")|${BREW_GCC_PREFIX}|g" "${R_ROOT_PREFIX}/lib/R/etc/Makeconf"
 # add additional LD_LIBRARY_PATH (for precompiled packages)
 sed -i '' "/## This is DYLD_FALLBACK_LIBRARY_PATH on Darwin (macOS) and/i\\
 ## Additional library from homebrew\\
-export R_LD_LIBRARY_PATH=\"\${R_LD_LIBRARY_PATH}:$(brew --prefix)/lib:$(brew --prefix gcc)/lib/gcc/current\"
+export R_LD_LIBRARY_PATH=\"\${R_LD_LIBRARY_PATH}:${BREW_PREFIX}/lib:${BREW_GCC_PREFIX}/lib/gcc/current\"
 " "${R_ROOT_PREFIX}/lib/R/etc/ldpaths"
 # symlink homebrew installed openblas dylib to R/lib (for precompiled packages)
-ln -s "$(brew --prefix openblas)/lib/libopenblas.dylib" "${R_ROOT_PREFIX}/lib/R/lib/libRblas.dylib"
-ln -s "$(brew --prefix openblas)/lib/liblapack.dylib" "${R_ROOT_PREFIX}/lib/R/lib/libRlapack.dylib"
+ln -s "${BREW_OPENBLAS_PREFIX}/lib/libopenblas.dylib" "${R_ROOT_PREFIX}/lib/R/lib/libRblas.dylib"
+ln -s "${BREW_OPENBLAS_PREFIX}/lib/liblapack.dylib" "${R_ROOT_PREFIX}/lib/R/lib/libRlapack.dylib"
 # set default package installation preference
 # echo 'options(pkgType = "mac.binary.big-sur-arm64")' > ${R_ROOT_PREFIX}/lib/R/etc/Rprofile.site
 
