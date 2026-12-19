@@ -10,7 +10,7 @@ if [ "$OS_TYPE" == "macos" ]; then
 if [ -x "/opt/homebrew/bin/brew" ]; then
     echo "Homebrew is already installed."
     # check if /opt/homebrew/bin is in the PATH
-    if ! echo "$PATH" | grep -q "/opt/homebrew/bin"; then
+    if ! grep -q "/opt/homebrew/bin" <<< "$PATH"; then
         echo "However, /opt/homebrew/bin is not in the \$PATH."
         echo "Loading it for this script with 'brew shellenv'. Add the Homebrew lines printed at the end to .zshrc to make it persistent."
     fi

@@ -56,6 +56,7 @@ get_install_root_prefix() {
         export INSTALL_ROOT_PREFIX='${HOME}/Softwares'
     fi
     # Keep the original prefix for generated shell configuration.
+    # shellcheck disable=SC2034  # used by the scripts that source this file
     INSTALL_ROOT=$(resolve_install_root "$INSTALL_ROOT_PREFIX") || exit 1
 
 }
