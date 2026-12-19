@@ -16,7 +16,7 @@ mkdir -p "${INSTALL_PREFIX}"
 
 
 if [ "$OS_TYPE" == "macos" ]; then
-wget -q https://github.com/rordenlab/MRIcroGL/releases/download/${MRICROGL_VERSION}/MRIcroMTLforMacOS_Sonoma.zip \
+wget -q "https://github.com/rordenlab/MRIcroGL/releases/download/${MRICROGL_VERSION}/MRIcroMTLforMacOS_Sonoma.zip" \
     -P "${INSTALL_PREFIX}"
 unzip -q -d "${INSTALL_PREFIX}" "${INSTALL_PREFIX}/MRIcroMTLforMacOS_Sonoma.zip"
 7zz x "${INSTALL_PREFIX}/MRIcroMTL.dmg" -o"${INSTALL_PREFIX}/" MRIcroMTL/MRIcroMTL.app > /dev/null
@@ -34,7 +34,7 @@ if [ -d "${INSTALL_PREFIX}/__MACOSX" ]; then rm -r "${INSTALL_PREFIX}/__MACOSX";
 
 
 elif [ "$OS_TYPE" == "rhel8" ]; then
-wget -q https://github.com/rordenlab/MRIcroGL/releases/download/${MRICROGL_VERSION}/MRIcroGL_linux.zip \
+wget -q "https://github.com/rordenlab/MRIcroGL/releases/download/${MRICROGL_VERSION}/MRIcroGL_linux.zip" \
     -P "${INSTALL_PREFIX}"
 unzip -q -o -d "${INSTALL_PREFIX}/tmp" "${INSTALL_PREFIX}/MRIcroGL_linux.zip"
 mv "${INSTALL_PREFIX}/tmp/MRIcroGL"/* "${INSTALL_PREFIX}"

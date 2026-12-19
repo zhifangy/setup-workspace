@@ -16,7 +16,7 @@ mkdir -p "${INSTALL_PREFIX}"
 
 
 if [ "$OS_TYPE" == "macos" ]; then
-wget -q https://www.humanconnectome.org/storage/app/media/workbench/ConnectomeWorkbench.v${WORKBENCH_VERSION}.dmg \
+wget -q "https://www.humanconnectome.org/storage/app/media/workbench/ConnectomeWorkbench.v${WORKBENCH_VERSION}.dmg" \
     -P "${INSTALL_PREFIX}"
 7zz x "${INSTALL_PREFIX}/ConnectomeWorkbench.v${WORKBENCH_VERSION}.dmg" -o"${INSTALL_PREFIX}/" > /dev/null
 
@@ -37,7 +37,7 @@ export PATH=\"${INSTALL_ROOT_PREFIX}/workbench/ConnectomeWorkbench.app/Contents/
 
 
 elif [ "$OS_TYPE" == "rhel8" ]; then
-wget -q https://www.humanconnectome.org/storage/app/media/workbench/workbench-rh_linux64-v${WORKBENCH_VERSION}.zip \
+wget -q "https://www.humanconnectome.org/storage/app/media/workbench/workbench-rh_linux64-v${WORKBENCH_VERSION}.zip" \
     -P "${INSTALL_PREFIX}"
 unzip -q -o -d "${INSTALL_PREFIX}/tmp" "${INSTALL_PREFIX}/workbench-rh_linux64-v${WORKBENCH_VERSION}.zip"
 mv "${INSTALL_PREFIX}/tmp/workbench"/* "${INSTALL_PREFIX}"

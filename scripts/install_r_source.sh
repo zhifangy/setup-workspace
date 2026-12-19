@@ -105,13 +105,13 @@ fi
 
 # Download R source code
 mkdir -p "${R_BUILD_DIR}"
-wget -q https://cloud.r-project.org/src/base/R-4/R-${R_VERSION}.tar.gz -P "${R_BUILD_DIR}"
+wget -q "https://cloud.r-project.org/src/base/R-4/R-${R_VERSION}.tar.gz" -P "${R_BUILD_DIR}"
 tar -xzf "${R_BUILD_DIR}/R-${R_VERSION}.tar.gz" -C "${R_BUILD_DIR}"
 cd "${R_BUILD_DIR}"/R-*/
 
 # Build R from source
 echo "${CONFIGURE_OPTIONS}" | xargs ./configure --prefix="${R_ROOT_PREFIX}"
-make -j${N_CPUS}
+make -j"${N_CPUS}"
 
 # Install R
 # remove old installation if existed

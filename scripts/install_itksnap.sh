@@ -17,7 +17,7 @@ mkdir -p "${INSTALL_PREFIX}"
 
 
 if [ "$OS_TYPE" == "macos" ]; then
-wget -q https://sourceforge.net/projects/itk-snap/files/itk-snap/${ITKSNAP_VERSION}/itksnap-${ITKSNAP_VERSION}-${ITKSNAP_DATE}-Darwin-arm64.dmg \
+wget -q "https://sourceforge.net/projects/itk-snap/files/itk-snap/${ITKSNAP_VERSION}/itksnap-${ITKSNAP_VERSION}-${ITKSNAP_DATE}-Darwin-arm64.dmg" \
     -P "${INSTALL_PREFIX}"
 7zz x "${INSTALL_PREFIX}/itksnap-${ITKSNAP_VERSION}-${ITKSNAP_DATE}-Darwin-arm64.dmg" -o"${INSTALL_PREFIX}/" \
     "itksnap-${ITKSNAP_VERSION}-${ITKSNAP_DATE}-Darwin-arm64/ITK-SNAP.app" > /dev/null
@@ -40,7 +40,7 @@ rm -r "${INSTALL_PREFIX}/itksnap-${ITKSNAP_VERSION}-${ITKSNAP_DATE}-Darwin-arm64
 
 
 elif [ "$OS_TYPE" == "rhel8" ]; then
-wget -q https://downloads.sourceforge.net/project/itk-snap/itk-snap/${ITKSNAP_VERSION}/itksnap-${ITKSNAP_VERSION}-${ITKSNAP_DATE}-Linux-x86_64.tar.gz \
+wget -q "https://downloads.sourceforge.net/project/itk-snap/itk-snap/${ITKSNAP_VERSION}/itksnap-${ITKSNAP_VERSION}-${ITKSNAP_DATE}-Linux-x86_64.tar.gz" \
     -P "${INSTALL_PREFIX}"
 tar -xzf "${INSTALL_PREFIX}/itksnap-${ITKSNAP_VERSION}-${ITKSNAP_DATE}-Linux-x86_64.tar.gz" -C "${INSTALL_PREFIX}" --no-same-owner --no-same-permissions
 mv "${INSTALL_PREFIX}/itksnap-${ITKSNAP_VERSION}-${ITKSNAP_DATE}-Linux-x86_64"/* "${INSTALL_PREFIX}"

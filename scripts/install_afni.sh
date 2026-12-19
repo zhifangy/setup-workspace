@@ -65,7 +65,7 @@ echo "Installing AFNI from source code (building for apple aarch64)..."
 curl -s https://afni.nimh.nih.gov/pub/dist/bin/misc/@update.afni.binaries | \
     tcsh -s - -no_recur -package anyos_text_atlas -bindir "${INSTALL_PREFIX}"
 # specify -cc_path until current homebrew gcc-15 is working
-build_afni.py -abin "${INSTALL_PREFIX}" -build_root "${BUILD_DIR}" -package ${PKG_VERSION} -do_backup no -cc_path /usr/bin/gcc
+build_afni.py -abin "${INSTALL_PREFIX}" -build_root "${BUILD_DIR}" -package "${PKG_VERSION}" -do_backup no -cc_path /usr/bin/gcc
 # post installation setup
 cp "${INSTALL_PREFIX}/AFNI.afnirc" "${HOME}/.afnirc"
 suma -update_env
@@ -137,7 +137,7 @@ export PATH="${PATH}:${INSTALL_PREFIX}/deps/bin"
 # Install AFNI
 echo "Installing AFNI from offical binary package..."
 curl -s https://afni.nimh.nih.gov/pub/dist/bin/misc/@update.afni.binaries | \
-    tcsh -s - -no_recur -package ${PKG_VERSION} -bindir "${INSTALL_PREFIX}"
+    tcsh -s - -no_recur -package "${PKG_VERSION}" -bindir "${INSTALL_PREFIX}"
 # post installation setup
 cp "${INSTALL_PREFIX}/AFNI.afnirc" "${HOME}/.afnirc"
 suma -update_env

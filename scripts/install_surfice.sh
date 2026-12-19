@@ -16,7 +16,7 @@ mkdir -p "${INSTALL_PREFIX}"
 
 
 if [ "$OS_TYPE" == "macos" ]; then
-wget -q https://github.com/neurolabusc/surf-ice/releases/download/${SURFICE_VERSION}/Surfice_macOS.dmg \
+wget -q "https://github.com/neurolabusc/surf-ice/releases/download/${SURFICE_VERSION}/Surfice_macOS.dmg" \
     -P "${INSTALL_PREFIX}"
 7zz x "${INSTALL_PREFIX}/Surfice_macOS.dmg" -o"${INSTALL_PREFIX}/" -xr"!*:com.*" -xr"!.DS_Store" \
     Surfice/Surfice > /dev/null
@@ -32,7 +32,7 @@ rm -r "${INSTALL_PREFIX}/Surfice"
 
 
 elif [ "$OS_TYPE" == "rhel8" ]; then
-wget -q https://github.com/neurolabusc/surf-ice/releases/download/${SURFICE_VERSION}/surfice_linux.zip \
+wget -q "https://github.com/neurolabusc/surf-ice/releases/download/${SURFICE_VERSION}/surfice_linux.zip" \
     -P "${INSTALL_PREFIX}"
 unzip -q -o -d "${INSTALL_PREFIX}/tmp" "${INSTALL_PREFIX}/surfice_linux.zip"
 mv "${INSTALL_PREFIX}/tmp/Surf_Ice"/* "${INSTALL_PREFIX}"

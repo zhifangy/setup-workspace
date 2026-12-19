@@ -15,7 +15,7 @@ if [ -d "${INSTALL_PREFIX}" ]; then rm -rf "${INSTALL_PREFIX}"; fi
 # Install
 echo "Installing Convert3D from SourceForge..."
 mkdir -p "${INSTALL_PREFIX}"
-wget -q https://downloads.sourceforge.net/project/c3d/c3d/Experimental/c3d-${C3D_VERSION}-MacOS-arm64.dmg \
+wget -q "https://downloads.sourceforge.net/project/c3d/c3d/Experimental/c3d-${C3D_VERSION}-MacOS-arm64.dmg" \
     -P "${INSTALL_PREFIX}"
 7zz x "${INSTALL_PREFIX}/c3d-${C3D_VERSION}-MacOS-arm64.dmg" -o"${INSTALL_PREFIX}/" \
     "c3d-${C3D_VERSION}-MacOS-arm64/Convert3DGUI.app" > /dev/null

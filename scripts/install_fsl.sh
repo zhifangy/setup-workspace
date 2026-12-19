@@ -15,7 +15,7 @@ echo "Installing FSL from offical website..."
 mkdir -p "${INSTALL_PREFIX}"
 wget -q https://fsl.fmrib.ox.ac.uk/fsldownloads/fslconda/releases/fslinstaller.py -P "${INSTALL_PREFIX}"
 chmod +x "${INSTALL_PREFIX}/fslinstaller.py"
-"${INSTALL_PREFIX}/fslinstaller.py" -V ${FSL_VERSION} -d "${INSTALL_PREFIX}" -o --no_env --skip_registration
+"${INSTALL_PREFIX}/fslinstaller.py" -V "${FSL_VERSION}" -d "${INSTALL_PREFIX}" -o --no_env --skip_registration
 
 # Use newer version of MSM
 if [ "$OS_TYPE" == "macos" ]; then

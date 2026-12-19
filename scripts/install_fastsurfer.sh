@@ -49,7 +49,7 @@ if [ -f "${OLD_IMG[0]}" ]; then
             # Ask for specific file(s) to delete
             read -p "Enter the numbers of the files to delete (e.g., 1 3): " NUMS
             for num in $NUMS; do
-                if [[ $num =~ ^[1-9][0-9]*$ ]] && [ $num -le ${#OLD_IMG[@]} ]; then
+                if [[ "$num" =~ ^[1-9][0-9]*$ ]] && [ "$num" -le ${#OLD_IMG[@]} ]; then
                     rm "${OLD_IMG[$((num - 1))]}"
                     echo "Deleted: ${OLD_IMG[$((num - 1))]}"
                 else
@@ -68,7 +68,7 @@ fi
 
 # Build image
 mkdir -p "${INSTALL_PREFIX}"
-IMG_PREFIX="${INSTALL_PREFIX}/fastsurfer_$(echo ${FASTSURFER_VERSION} | sed 's/-/_/g').sif"
+IMG_PREFIX="${INSTALL_PREFIX}/fastsurfer_$(echo "${FASTSURFER_VERSION}" | sed 's/-/_/g').sif"
 if [ -f "${IMG_PREFIX}" ]; then
     echo "${IMG_PREFIX} already exists. Skipping build."
 else
