@@ -18,13 +18,16 @@ case "$1" in
         zsh -ic "upgrade_oh_my_zsh_all"
         ;;
     "pyenv")
+        PY_LIBS="${PY_LIBS:-${INSTALL_ROOT}/pyenv}"
         pixi update --manifest-path "${PY_LIBS}" --environment default && \
         pixi install --manifest-path "${PY_LIBS}" --environment default
         ;;
     "pyenv-dryrun")
+        PY_LIBS="${PY_LIBS:-${INSTALL_ROOT}/pyenv}"
         pixi update --manifest-path "${PY_LIBS}" --environment default --dry-run
         ;;
     "renv")
+        export R_LIBS="${R_LIBS:-${INSTALL_ROOT}/renv}"
         Rscript -e "
         options(Ncpus=${N_CPUS})
         options(repos=c(CRAN=Sys.getenv('CRAN'), CRAN_SOURCE=Sys.getenv('CRAN_SOURCE')))
@@ -43,6 +46,7 @@ case "$1" in
         "
         ;;
     "renv-dryrun")
+        export R_LIBS="${R_LIBS:-${INSTALL_ROOT}/renv}"
         Rscript -e "
         old_pkgs <- old.packages(lib.loc=Sys.getenv('R_LIBS'), repos=Sys.getenv('CRAN'))
         if (!is.null(old_pkgs)) {
@@ -56,6 +60,7 @@ case "$1" in
         tlmgr update --self --all
         ;;
     "fsl")
+        export FSLDIR="${FSLDIR:-${INSTALL_ROOT}/fsl}"
         "${FSLDIR}/bin/update_fsl_release"
         ;;
     "ants")
