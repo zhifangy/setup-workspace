@@ -69,10 +69,13 @@ fi
 # Build image
 mkdir -p "${INSTALL_PREFIX}"
 IMG_PREFIX="${INSTALL_PREFIX}/fastsurfer_$(echo ${FASTSURFER_VERSION} | sed 's/-/_/g').sif"
-apptainer build "${IMG_PREFIX}" docker://deepmi/fastsurfer:${FASTSURFER_VERSION}
-
-# Cleanup
-apptainer cache clean -f
+if [ -f "${IMG_PREFIX}" ]; then
+    echo "${IMG_PREFIX} already exists. Skipping build."
+else
+    apptainer build "${IMG_PREFIX}" "docker://deepmi/fastsurfer:${FASTSURFER_VERSION}"
+    # Cleanup
+    apptainer cache clean -f
+fi
 
 # Add following lines into .zshrc
 echo "

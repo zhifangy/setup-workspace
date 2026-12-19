@@ -69,10 +69,13 @@ fi
 # Build image
 mkdir -p "${INSTALL_PREFIX}"
 IMG_PREFIX="${INSTALL_PREFIX}/fmriprep_v${FMRIPREP_VERSION}.sif"
-apptainer build "${IMG_PREFIX}" docker://nipreps/fmriprep:${FMRIPREP_VERSION}
-
-# Cleanup
-apptainer cache clean -f
+if [ -f "${IMG_PREFIX}" ]; then
+    echo "${IMG_PREFIX} already exists. Skipping build."
+else
+    apptainer build "${IMG_PREFIX}" "docker://nipreps/fmriprep:${FMRIPREP_VERSION}"
+    # Cleanup
+    apptainer cache clean -f
+fi
 
 # Add following lines into .zshrc
 echo "

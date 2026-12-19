@@ -69,10 +69,13 @@ fi
 # Build image
 mkdir -p "${INSTALL_PREFIX}"
 IMG_PREFIX="${INSTALL_PREFIX}/c-pac_$(echo ${CPAC_VERSION} | sed 's/release-//g').sif"
-apptainer build "${IMG_PREFIX}" docker://fcpindi/c-pac:${CPAC_VERSION}
-
-# Cleanup
-apptainer cache clean -f
+if [ -f "${IMG_PREFIX}" ]; then
+    echo "${IMG_PREFIX} already exists. Skipping build."
+else
+    apptainer build "${IMG_PREFIX}" "docker://fcpindi/c-pac:${CPAC_VERSION}"
+    # Cleanup
+    apptainer cache clean -f
+fi
 
 # Add following lines into .zshrc
 echo "
