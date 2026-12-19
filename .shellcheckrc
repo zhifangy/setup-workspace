@@ -1,0 +1,12 @@
+# Follow sourced files, looking them up relative to the script being checked
+external-sources=true
+source-path=SCRIPTDIR
+
+# Report uppercase variables that are used but never assigned (SC2154)
+enable=check-unassigned-uppercase
+
+# SC1090: activation scripts are sourced from a path only known at runtime
+# SC2001: sed is fine for simple string replacement
+# SC2016: '${HOME}/Softwares' is kept unexpanded on purpose
+# SC2162: read without -r is fine for simple menu input
+disable=SC1090,SC2001,SC2016,SC2162
