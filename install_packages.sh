@@ -77,7 +77,7 @@ case "$1" in
         bash "${SCRIPT_ROOT_PREFIX}/scripts/install_convert3d.sh"
         ;;
     *)
-        echo "Unsupported installation option."
+        echo "Unsupported installation option." >&2
         exit 1
         ;;
 esac

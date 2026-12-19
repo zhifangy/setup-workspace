@@ -89,7 +89,7 @@ case "$1" in
         fi
         ;;
     *)
-        echo "Invalid installation option."
+        echo "Invalid installation option." >&2
         exit 1
         ;;
 esac

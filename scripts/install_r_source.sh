@@ -12,8 +12,8 @@ if [ "$OS_TYPE" == "rhel8" ]; then OS_IDENTIFIER=${OS_IDENTIFIER:-"rhel-8.8"}; f
 
 # Check if texlive is installed, print error message if not
 if ! command -v tex &> /dev/null; then
-    echo "ERROR: 'tex' command not found. Please ensure that TexLive is installed correctly and the PATH is set."
-    echo "After installing TexLive, please re-run this script."
+    echo "ERROR: 'tex' command not found. Please ensure that TexLive is installed correctly and the PATH is set." >&2
+    echo "After installing TexLive, please re-run this script." >&2
     exit 1
 fi
 
@@ -78,7 +78,7 @@ elif [ "$OS_TYPE" == "rhel8" ]; then
 # Use compilers and libraries from the pixi systools environment
 SYSTOOLS_DIR=${SYSTOOLS_DIR:-${INSTALL_ROOT}/pixi/envs/systools}
 if [ ! -x "${SYSTOOLS_DIR}/bin/clang" ]; then
-    echo "ERROR: systools environment not found at ${SYSTOOLS_DIR}."
+    echo "ERROR: systools environment not found at ${SYSTOOLS_DIR}." >&2
     exit 1
 fi
 # R compilation configuration

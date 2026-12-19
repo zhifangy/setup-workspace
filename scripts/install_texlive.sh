@@ -25,7 +25,7 @@ perl "${INSTALL_PREFIX}"/install-tl-*/install-tl -no-interaction -no-continue \
     -texuserdir="${INSTALL_PREFIX}/texmf-user"
 # install-tl falls back to scheme-minimal if the scheme does not exist
 if [ ! -x "${INSTALL_PREFIX}/bin/${TEXLIVE_VERSION}/pdflatex" ]; then
-    echo "ERROR: pdflatex not found after installation. Check the TeX Live scheme."
+    echo "ERROR: pdflatex not found after installation. Check the TeX Live scheme." >&2
     exit 1
 fi
 # Install additional packages for R documentation build

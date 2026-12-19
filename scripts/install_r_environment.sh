@@ -24,7 +24,7 @@ export MAKEFLAGS="${MAKEFLAGS:--j${N_CPUS}}"
 
 # Check if python environment is installed and in the PATH
 if ! echo "$PATH" | tr ':' '\n' | grep -Fq "${INSTALL_ROOT}/pyenv"; then
-    echo "ERROR: Python environment (pyenv) is not installed or not present in the PATH (required by IRkernel)."
+    echo "ERROR: Python environment (pyenv) is not installed or not present in the PATH (required by IRkernel)." >&2
     exit 1
 fi
 
